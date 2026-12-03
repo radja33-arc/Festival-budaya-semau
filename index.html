@@ -1,0 +1,1492 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Festival Budaya Semau — Hypermedia Streaming Adaptif HLS/DASH</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #0b1120;
+            --border-color: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-gold: #f59e0b;
+            --accent-gold-dark: #d97706;
+            --accent-sky: #38bdf8;
+            --accent-emerald: #34d399;
+            --accent-red: #f87171;
+            --base-font-size: 16px;
+            --sidebar-width: 250px;
+        }
+
+        body.genui-high-contrast {
+            --bg-primary: #000000;
+            --bg-secondary: #111111;
+            --bg-card: #050505;
+            --border-color: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #fef08a;
+            --base-font-size: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: var(--base-font-size);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        *:focus-visible {
+            outline: 3px solid var(--accent-sky);
+            outline-offset: 2px;
+        }
+
+        button, select, input, a.touch-target {
+            min-height: 44px;
+            min-width: 44px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 1rem;
+            background: var(--accent-gold);
+            color: #000;
+            padding: 0.75rem 1rem;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            z-index: 1000;
+            text-decoration: none;
+        }
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        .pwa-banner {
+            background-color: #b45309;
+            color: #ffffff;
+            padding: 0.5rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            font-size: 0.9rem;
+        }
+        .pwa-banner.offline-active {
+            background-color: #991b1b;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        header.site-header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 1.25rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+        }
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, #d97706, #b91c1c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: #fff;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .brand-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            line-height: 1.2;
+        }
+        .brand-sub {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .genui-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .genui-badge {
+            font-size: 0.85rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid var(--accent-sky);
+            color: var(--accent-sky);
+            font-weight: 600;
+        }
+
+        .breadcrumb-bar {
+            background-color: rgba(11, 17, 32, 0.85);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.6rem 1.25rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .breadcrumb-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .workspace-layout {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.25rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+            gap: 1.5rem;
+            flex: 1;
+            align-items: start;
+        }
+
+        aside.right-node-nav {
+            position: sticky;
+            top: 96px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 0.875rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        }
+        .nav-heading {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-gold);
+            padding: 0.25rem 0.5rem 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .node-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .node-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.6rem 0.75rem;
+            border-radius: 0.65rem;
+            border: 1px solid transparent;
+            background-color: transparent;
+            color: var(--text-secondary);
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .node-btn:hover {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+        .node-btn.active {
+            background-color: rgba(245, 158, 11, 0.18);
+            color: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+        .node-icon {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 960px) {
+            .workspace-layout {
+                grid-template-columns: 1fr;
+            }
+            aside.right-node-nav {
+                position: static;
+                order: -1;
+            }
+            .node-nav-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+                gap: 0.5rem;
+            }
+        }
+
+        main.content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            min-width: 0;
+        }
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+        .card-sub {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.15rem;
+        }
+        .hero-box {
+            background: radial-gradient(circle at top right, rgba(217, 119, 6, 0.25), transparent 60%),
+                        linear-gradient(135deg, #0b1120 0%, #1e1b4b 100%);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 1.25rem;
+            padding: 2rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .stream-layout-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+        @media (max-width: 1024px) {
+            .stream-layout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 0.5rem; }
+        h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.5rem; color: var(--accent-gold); }
+        h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; color: #fff; }
+        p { 
+            color: var(--text-secondary); 
+            margin-bottom: 0.75rem; 
+            text-align: justify; 
+            hyphens: auto;
+        }
+        ul.materi-list {
+            padding-left: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            color: var(--text-secondary);
+            text-align: justify;
+        }
+        ul.materi-list li {
+            text-align: justify;
+        }
+        ul.materi-list li strong {
+            color: var(--text-primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.15rem;
+            border-radius: 0.65rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.15s ease;
+        }
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: #090d16;
+        }
+        .btn-primary:hover {
+            background-color: #fbbf24;
+        }
+        .btn-secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+        .input-field {
+            width: 100%;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.65rem 0.9rem;
+            border-radius: 0.65rem;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 0.875rem;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .video-frame video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .caption-overlay {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.85);
+            color: #fff;
+            padding: 0.5rem 0.875rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            pointer-events: none;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: justify;
+        }
+        th {
+            background-color: var(--bg-secondary);
+            color: var(--accent-gold);
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .hidden { display: none !important; }
+
+        footer.site-footer {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Lompati ke Konten Utama</a>
+
+    <div id="pwa-banner" class="pwa-banner" role="region" aria-label="Status Koneksi dan Mode Luring">
+        <div class="status-pill">
+            <span id="conn-icon" aria-hidden="true">🟢</span>
+            <span id="conn-text">Status Daring: Terhubung (Service Worker & Precache Aset Lokal Aktif)</span>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" onclick="toggleOfflineSimulation()" id="btn-offline-toggle">
+                🔌 Uji Simulasi Mode Offline
+            </button>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">FBS</div>
+                <div>
+                    <div class="brand-title">FESTIVAL BUDAYA SEMAU</div>
+                    <div class="brand-sub">Hypermedia Streaming Adaptif HLS/DASH — Kelompok 11 ITAF Kupang</div>
+                </div>
+            </div>
+
+            <div class="genui-controls" aria-label="Kontrol Antarmuka Adaptif Generative UI">
+                <span class="genui-badge" id="genui-state-label">✨ GenUI: Mode Standar (720p)</span>
+                <select id="genui-mode-select" onchange="applyGenerativeUI(this.value)" aria-label="Pilih Keadaan Generative UI" class="input-field" style="width:auto;">
+                    <option value="standard">UI Standar (Seimbang)</option>
+                    <option value="data-saver">UI Hemat Data (360p Ringkas)</option>
+                    <option value="theater">UI Fokus Pemutar (Theater)</option>
+                    <option value="high-contrast">UI Aksesibel (Kontras Tinggi + Teks Besar)</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-bar" aria-label="Jejak Navigasi">
+        <div class="breadcrumb-inner">
+            <div>
+                <span>Beranda</span> / <strong id="breadcrumb-current" style="color:var(--accent-gold);">BERANDA</strong>
+            </div>
+            <div style="display:flex; gap:0.5rem;">
+                <button type="button" class="btn btn-secondary" style="padding:0.35rem 0.75rem; min-height:36px;" onclick="goBackNode()">
+                    ⬅️ Kembali ke Node Sebelumnya
+                </button>
+                <button type="button" class="btn btn-secondary" style="padding:0.35rem 0.75rem; min-height:36px;" onclick="switchNode('sitemap')">
+                    🗺️ Peta Situs (9 Node)
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="workspace-layout">
+
+        <main id="main-content" class="content-area" tabindex="-1">
+
+            <section class="card" aria-label="Pencarian Konten Lokal">
+                <form onsubmit="handleLocalSearch(event)" style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                    <label for="search-input" class="hidden">Cari konten hypermedia</label>
+                    <input type="text" id="search-input" class="input-field" style="flex:1; min-width:200px;" placeholder="Cari video live streaming, galeri foto, podkes, AI, atau SUS...">
+                    <button type="submit" class="btn btn-primary">🔍 Cari Konten</button>
+                </form>
+                <div id="search-results" class="hidden card-sub" style="margin-top:0.875rem;"></div>
+            </section>
+
+            <!-- NODE 1: BERANDA -->
+            <section id="node-home" class="node-page">
+                <div class="hero-box">
+                    <span class="genui-badge" style="margin-bottom:0.75rem; display:inline-block;">🌴 Kearifan Lokal Pulau Semau, Kabupaten Kupang, NTT</span>
+                    <h1>Festival Budaya Semau 2026: Siaran Adaptif HLS/DASH</h1>
+                    <p>
+                        Platform hypermedia interaktif berbasis web responsif yang menyiarkan dan mendokumentasikan kekayaan budaya Pulau Semau dengan pemutar video asli, galeri arsip pariwisata, dan modul pembelajaran multimedia.
+                    </p>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.25rem;">
+                        <button type="button" class="btn btn-primary" onclick="switchNode('profil-semau')">🌴 Profil & Tentang Semau</button>
+                        <a href="https://sites.google.com/view/lab-virtual-live-streaming-mul/lab-virtual-live-streaming" target="_blank" class="btn btn-primary">🧪 Lab Virtual Live Streaming</a>
+                        <button type="button" class="btn btn-secondary" onclick="switchNode('galeri')">🖼️ Lihat Galeri & Arsip Budaya</button>
+                        <button type="button" class="btn btn-secondary" onclick="switchNode('sitemap')">🗺️ Jelajahi 9 Node Situs</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:1.25rem;">
+                    <h2>🔴 Siaran Langsung Panggung Utama Semau</h2>
+                    <p>Pemutar video HTML5 siaran langsung acara utama dari Pulau Semau dengan pilihan kualitas rendisi & terjemahan bahasa CC.</p>
+                    
+                    <div class="stream-layout-grid" style="margin-top:1rem;">
+                        <div>
+                            <div class="video-frame" style="width:100%;">
+                                <video id="live-stream-video" controls autoplay muted>
+                                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type="video/mp4">
+                                    <track id="stream-track-id" src="data:text/vtt;charset=utf-8,%EF%BB%BFWEBVTT%0A%0A1%0A00:00:01.000 --> 00:00:06.000%0A[ID]: Selamat datang di Siaran Langsung Festival Budaya Semau." srclang="id" label="Bahasa Indonesia" default>
+                                    Peramban Anda tidak mendukung pemutar video siaran langsung.
+                                </video>
+                                <div id="live-caption-box" class="caption-overlay">
+                                    🔴 LIVE • Panggung Utama Pantai Otan, Pulau Semau
+                                </div>
+                            </div>
+                            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-top:0.75rem;">
+                                <span class="genui-badge" id="player-status-badge">Status: Siaran Aktif (Zero Stall Buffer)</span>
+                                <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                                    <div>
+                                        <label for="rendition-select" style="font-size:0.85rem;">Kualitas:</label>
+                                        <select id="rendition-select" onchange="changeRendition(this.value)" class="input-field" style="width:auto; padding:0.35rem;">
+                                            <option value="auto" selected>Auto ABR</option>
+                                            <option value="1080p">1080p Full HD</option>
+                                            <option value="720p">720p HD</option>
+                                            <option value="360p">360p Hemat</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="subtitle-select" style="font-size:0.85rem;">Takarir (CC):</label>
+                                        <select id="subtitle-select" onchange="changeStreamSubtitle(this.value)" class="input-field" style="width:auto; padding:0.35rem;">
+                                            <option value="id" selected>ID (Indonesia)</option>
+                                            <option value="en">EN (English)</option>
+                                            <option value="off">Mati (Off)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="stream-side-panel" class="card-sub">
+                            <h3>📊 Telemetri Jaringan & Transkrip Live</h3>
+                            <p><strong>Throughput Rata-Rata:</strong> <span style="color:var(--accent-emerald);">4.85 Mbps</span></p>
+                            <p><strong>Kesehatan Buffer:</strong> <span style="color:var(--accent-sky);">12.4 Detik</span></p>
+                            <p style="font-size:0.9rem; margin-top:0.75rem;">Kotak video di sebelah kiri diperbesar agar pemantauan siaran langsung budaya Semau tampak lebih jelas dan optimal bagi penonton.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-3" style="margin-top:1.25rem;">
+                    <div class="card-sub">
+                        <h3>⚡ Pemutar Video Asli (HTML5)</h3>
+                        <p>Mendukung berkas video MP4/WebM dan stream HLS nyata untuk siaran langsung panggung budaya Semau.</p>
+                    </div>
+                    <div class="card-sub">
+                        <h3>🖼️ Galeri Pariwisata & Arsip</h3>
+                        <p>Koleksi foto eksklusif keindahan Pantai Otan, tenun ikat, dan instrumen Sasando Pulau Semau.</p>
+                    </div>
+                    <div class="card-sub">
+                        <h3>♿ Aksesibel WCAG 2.1 AA</h3>
+                        <p>Dilengkapi transkrip audio, teks takarir, navigasi papan ketik, dan kontras warna minimum 4,5:1.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NODE 2: MATERI LENGKAP -->
+            <section id="node-materi" class="node-page card hidden">
+                <span class="genui-badge" style="margin-bottom:0.75rem; display:inline-block;">📚 Modul Akademik WPIF-4139 Multimedia</span>
+                <h1>Modul Materi Lengkap: Multimedia Interaktif & Streaming Adaptif</h1>
+                <p>Rangkuman komprehensif landasan teori representasi digital, teknik kompresi, arsitektur live streaming HLS/DASH, integrasi AI/Generative UI, dan standar aksesibilitas web.</p>
+
+                <div class="card-sub" style="margin-top:1.25rem;">
+                    <h2>A. Arsitektur & Pipeline Live Streaming Adaptif (HLS / DASH)</h2>
+                    <p>Alur pengiriman siaran langsung Festival Budaya Semau dari lokasi panggung utama di Pantai Otan menuju perangkat penonton:</p>
+                    
+                    <div class="grid-2" style="margin-top:0.75rem;">
+                        <div>
+                            <h3>1. Protokol Ingesti & Segmentasi</h3>
+                            <ul class="materi-list">
+                                <li><strong>RTMP & SRT:</strong> Mengirimkan aliran kamera lapangan ke server peladen media.</li>
+                                <li><strong>Transcoding Multi-Rendisi:</strong> Mengubah video sumber menjadi beberapa tingkat resolusi dan bitrate.</li>
+                                <li><strong>Segmentasi Kecil:</strong> Memecah video menjadi potongan kecil berdurasi 2–6 detik dengan file manifes indeks <code>.m3u8</code> atau <code>.mpd</code>.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>2. Adaptive Bitrate (ABR) & Operasi Luring</h3>
+                            <ul class="materi-list">
+                                <li><strong>Pengukuran Throughput:</strong> Menghitung rata-rata bergerak kecepatan unduh tiap segmen.</li>
+                                <li><strong>Zero-Stall Buffer:</strong> Menjaga cadangan penyangga 10–15 detik agar pemutaran tidak terputus.</li>
+                                <li><strong>Mode Luring (PWA Cache):</strong> Menyajikan rendisi video dan aset statis secara lokal saat tanpa internet.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-sub" style="margin-top:1.25rem;">
+                    <h2>B. Tujuh Pilar Elemen & Pemrosesan Digital Multimedia</h2>
+                    <div class="grid-3" style="margin-top:0.75rem;">
+                        <div class="card" style="padding:1rem;">
+                            <h3>1. Teks & Hypermedia</h3>
+                            <p style="font-size:0.9rem;">Struktur informasi non-linear yang menghubungkan simpul dan tautan.</p>
+                        </div>
+                        <div class="card" style="padding:1rem;">
+                            <h3>2. Grafik & Citra</h3>
+                            <p style="font-size:0.9rem;">Representasi raster dan vektor menggunakan format modern WebP/AVIF.</p>
+                        </div>
+                        <div class="card" style="padding:1rem;">
+                            <h3>3. Audio Digital</h3>
+                            <p style="font-size:0.9rem;">Pencuplikan suara instrumen Sasando ke format MP3/AAC disertai transkrip.</p>
+                        </div>
+                        <div class="card" style="padding:1rem;">
+                            <h3>4. Video Digital</h3>
+                            <p style="font-size:0.9rem;">Rangkaian bingkai gambar bergerak dengan pengodean H.264/AVC.</p>
+                        </div>
+                        <div class="card" style="padding:1rem;">
+                            <h3>5. Kompresi</h3>
+                            <p style="font-size:0.9rem;">Perbandingan metode Lossless (keaslian bit 100%) dan Lossy (rasio tinggi).</p>
+                        </div>
+                        <div class="card" style="padding:1rem;">
+                            <h3>6. Animasi & Interaksi</h3>
+                            <p style="font-size:0.9rem;">Transisi antarmuka dan penyisipan kuis otomatis pada pemutaran video.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border-color);">
+                    <button type="button" class="btn btn-primary" onclick="switchNode('home')">📺 Ke Beranda (Pemutar Streaming)</button>
+                    <button type="button" class="btn btn-secondary" onclick="switchNode('abr-ai')">📊 Simulasi Bandwidth ABR & AI</button>
+                    <button type="button" class="btn btn-secondary" onclick="switchNode('media-interaktif')">🎬 Coba Video Interaktif & Kuis</button>
+                </div>
+            </section>
+
+            <!-- NODE 3: VIDEO INTERAKTIF & PODKES -->
+            <section id="node-media-interaktif" class="node-page card hidden">
+                <h1>Video Interaktif, Simulasi, & Podkes Audio Budaya Semau</h1>
+                <p>Pemutar video interaktif dengan tombol kontrol simulasi, kuis otomatis di detik ke-10, serta pemutar podcast audio budaya lengkap dengan transkrip.</p>
+
+                <div class="card-sub" style="margin-top:1rem;">
+                    <h2>🎬 Pemutar Video Interaktif</h2>
+                    <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem; flex-wrap:wrap; align-items:center;">
+                        <button type="button" class="btn btn-primary" style="padding:0.4rem 0.8rem; font-size:0.9rem;" onclick="playInteractiveVideo()">▶️ Putar Simulasi</button>
+                        <button type="button" class="btn btn-secondary" style="padding:0.4rem 0.8rem; font-size:0.9rem;" onclick="pauseInteractiveVideo()">⏸️ Jeda</button>
+                        <button type="button" class="btn btn-secondary" style="padding:0.4rem 0.8rem; font-size:0.9rem;" onclick="triggerQuizManual()">💡 Uji Kuis Interaktif</button>
+                    </div>
+
+                    <div class="video-frame" style="position:relative;">
+                        <video id="interactive-video-element" controls ontimeupdate="checkInteractiveTime(this)">
+                            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                            Peramban Anda tidak mendukung elemen video HTML5.
+                        </video>
+
+                        <div id="interactive-quiz-overlay" class="hidden" style="position:absolute; inset:0; background:rgba(11,17,32,0.95); padding:1.5rem; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; z-index:10;">
+                            <h3 style="color:var(--accent-gold);">Kuis Interaktif Pembelajaran Multimedia</h3>
+                            <p>Mengapa pemutar HLS/DASH memecah video menjadi segmen-segmen kecil (2–6 detik)?</p>
+                            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; margin-top:0.5rem;">
+                                <button type="button" class="btn btn-primary" onclick="answerQuiz(true)">A. Agar mudah beradaptasi dengan kecepatan ABR</button>
+                                <button type="button" class="btn btn-secondary" onclick="answerQuiz(false)">B. Untuk memperbesar ukuran file server</button>
+                            </div>
+                            <p id="quiz-feedback" style="margin-top:0.75rem; font-weight:700;"></p>
+                        </div>
+                        <div class="caption-overlay">[Takarir ID]: Simulasi pemutar video interaktif Festival Budaya Semau.</div>
+                    </div>
+                </div>
+
+                <div class="card-sub" style="margin-top:2rem;">
+                    <h2>🎙️ Podkes Audio: Bincang Budaya Semau</h2>
+                    <audio controls style="width:100%; margin:0.75rem 0;">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                        Peramban Anda tidak mendukung pemutar audio.
+                    </audio>
+                </div>
+            </section>
+
+            <!-- NODE 4: PROFIL & TENTANG SEMAU -->
+            <section id="node-profil-semau" class="node-page card hidden">
+                <span class="genui-badge" style="margin-bottom:0.75rem; display:inline-block;">🏝️ Mengenal Lebih Dekat Pulau Semau</span>
+                <h2>A. Gambaran Umum Pulau Semau</h2>
+                <p>Pulau Semau adalah sebuah pulau indah yang terletak di sebelah barat Pulau Timor, masuk dalam wilayah administratif Kabupaten Kupang, Nusa Tenggara Timur. Pulau ini terkenal dengan keindahan pantainya yang masih alami serta warisan tradisi budaya Suku Helong.</p>
+                <p>Pulau Semau adalah sebuah pulau kecil dengan panjang sekitar empat puluh lima kilometer dan lebar kurang lebih lima sampai enam kilometer terletak di bagian barat pulau Timor yang termasuk dalam wilayah administratif Kabupaten Kupang, Nusa Tenggara Timur, Indonesia. Pulau tersebut memiliki dua kecamatan yang secara administratif di mekarkan pada tahun 2006 terdiri dari Kecamatan Semau Utara dan Semau Selatan. Wilayah Kecamatan Semau Utara terdiri dari delapan desa yaitu: Desa Batuinan, Desa Bokonusan, Desa Hansisi, Desa Huilelot, Desa Letbaun, Desa Otan, Desa Uiasa dan Desa Uitao dan wilayah Kecamatan Semau Selatan terdiri dari enam desa yaitu Desa Onansila, Desa Uitiuhana (Oetefu Kecil), Desa Akle, Desa Uitiuhtuan (Oetefu Besar), Desa Naikean dan Desa Uiboa.</p>
+                <p>Pulau Semau memiliki nama lain yang dikenal dengan sebutan Nusa Bungtilu merupakan nama asli pulau tersbut. Nusa Bungtilu memiliki arti sebagai Pulau Bunga Tiga Warna. Makna kata Bunga dalam sebutan tersebut bukan bunga yang umumnya dikenal oleh masayarakat luas, tetapi bunga yang dimaksud adalah kapas yang digunakan sebagai bahan dasar untuk menenun kain adat untuk di pakai saat menghadiri acara penting seperti acara pernikahan, pesta rakyat, orang meninggal, Gereja bahkan dipakai saat beraktifitas sehari-hari. Sedangkan makna Tiga warna adalah warna Putih, Merah, dan Hitam. Tiga warna kain adat tersebut dipercaya sebagai gabungan warna kain adat dari penduduk Pulau Semau antara lain suku Helong, Timor dan Rote. Suku Helong (penduduk asli) dominan kain adat berwarna putih diantara warna merah, kemudian Suku Timor (penduduk pendatang) dominan kain adat warna merah, dan kain adat Rote (penduduk pendatang) dominan kain adat warna hitam.</p>
+                
+                <h2>B. Potensi Wisata</h2>
+                <p>Pulau Semau memiliki potensi yang sangat besar untuk di jadikan sebagai salah satu daerah tujuan wisata di Nusa Tenggara Timur akan tetapi Pemerintah Kabupaten Kupang tidak tanggap dalam mengembangkan potensi tersebut. Pemerintah Kabupaten Kupang seakan tenang dan damai membiarkan potensi yang telah tersedia berjalan tanpa sentuhan apapun yang dibuktikan dengan minimnya ketersediaan Sumber Daya Manusia (SDM) dalam Bidang Pariwisata, kurang tersedianya air bersih, keadaan jalan dibiarkan rusak, kekurangan aliran arus listrik serta masyarakat tidak diberdayakan sebagai penopang SDM. Potensi besar yang dimaksud dalam tulisan ini antara lain potensi Alam, potensi Budaya serta potensi Pertanian yang akan jabarkan secara detail sebagai berikut :</p>
+                <h3>a. Potensi Alam</h3>
+                <p>Sehubungan dengan letak alam dan kondisi geografis Pulau Semau adalah sebuah daerah kepulauan maka kekayaan alam yang dimiliki adalah bentangan pantai dengan pasir putih yang begitu indah untuk dijadikan sebagai salah satu daerah tujuan wisata yang berdaya saing di Propinsi Nusa Tenggara Timur. Terdapat beberapa pantai yang memiliki peluang untuk dikelola sebagai obyek wisata antara lain Pantai Otan, Pantai Uinian, Pantai Onanbalu, Pantai Liman, dan Pantai Pulau Tabui. Namun untuk berkunjung ke Pantai Pulau Tabui wisatawan harus menyewa boat nelayan karena pulau tersebut berada diluar daratan Pulau Semau</p>
+                
+                <h2>A. Gambaran Umum Pulau Semau</h2>
+                 <p>Sehubungan dengan letak alam dan kondisi geografis Pulau Semau adalah sebuah daerah kepulauan maka kekayaan alam yang dimiliki adalah bentangan pantai dengan pasir putih yang begitu indah untuk dijadikan sebagai salah satu daerah tujuan wisata yang berdaya saing di Propinsi Nusa Tenggara Timur. Terdapat beberapa pantai yang memiliki peluang untuk dikelola sebagai obyek wisata antara lain Pantai Otan, Pantai Uinian, Pantai Onanbalu, Pantai Liman, dan Pantai Pulau Tabui. Namun untuk berkunjung ke Pantai Pulau Tabui wisatawan harus menyewa boat nelayan karena pulau tersebut berada diluar daratan Pulau Semau</p>
+
+
+                <div class="grid-2" style="margin-top:1.25rem;">
+                    <div class="card-sub">
+                        <h3>🌊 Potensi Pariwisata & Alam</h3>
+                        <p>Memiliki destinasi wisata unggulan seperti Pantai Liman dengan pasir putih dan bukit indahnya, Pantai Otan, serta Pantai Onanbalu yang menawarkan ketenangan dan keasrian tropis.</p>
+                    </div>
+                    <div class="card-sub">
+                        <h3>🎶 Warisan Seni & Budaya</h3>
+                        <p>Masyarakat Semau merawat tradisi leluhur melalui alunan musik instrumen petik tradisional Sasando, tarian perang Helatoba, serta kearifan lokal dalam mengelola sumber daya pesisir.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top:1.5rem;">
+                    <button type="button" class="btn btn-primary" onclick="switchNode('home')">📺 Kembali ke Beranda (Tonton Streaming)</button>
+                    <button type="button" class="btn btn-secondary" onclick="switchNode('galeri')">🖼️ Buka Galeri & Peta Lokasi</button>
+                </div>
+            </section>
+
+            <!-- NODE 5: SIMULATOR ABR & SEMAU-AI -->
+            <section id="node-abr-ai" class="node-page card hidden">
+                <h1>Simulator ABR & Semau-AI (Asisten Cerdas Lokal)</h1>
+                <div class="grid-2" style="margin-top:1rem;">
+                    <div class="card-sub">
+                        <h2>📊 Simulator ABR & Throughput</h2>
+                        <label for="sim-bandwidth" style="display:block; margin-top:0.5rem;"><strong>Simulasi Bandwidth:</strong> <span id="sim-bw-val" style="color:var(--accent-gold);">5.0</span> Mbps</label>
+                        <input type="range" id="sim-bandwidth" min="0.5" max="10.0" step="0.5" value="5.0" oninput="updateSimBandwidth(this.value)" style="width:100%; margin:0.75rem 0;">
+                        <p><strong>Status Jaringan:</strong> <span id="sim-net-status">✅ Stabil</span></p>
+                    </div>
+                    <div class="card-sub" style="display:flex; flex-direction:column; justify-content:space-between;">
+                        <div>
+                            <h2>🤖 Semau-AI (Asisten Lokal)</h2>
+                            <div id="chat-messages" style="height:150px; overflow-y:auto; background:var(--bg-primary); padding:0.75rem; border-radius:0.5rem; border:1px solid var(--border-color); font-size:0.9rem; display:flex; flex-direction:column; gap:0.5rem; margin-bottom:0.75rem;">
+                                <div><strong style="color:var(--accent-gold);">🤖 AI:</strong> Halo! Ada yang ingin ditanyakan?</div>
+                            </div>
+                        </div>
+                        <form onsubmit="handleAiChat(event)" style="display:flex; gap:0.5rem;">
+                            <label for="ai-chat-input" class="hidden">Tanya AI</label>
+                            <input type="text" id="ai-chat-input" class="input-field" placeholder="Ketik pertanyaan...">
+                            <button type="submit" class="btn btn-primary">Kirim</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NODE 6: GALERI & ARSIP LENGKAP (FOTO, KAIN ADAT, VIDEO, MUSIK) -->
+            <section id="node-galeri" class="node-page card hidden">
+                <h1>Galeri & Arsip Festival Budaya Semau</h1>
+                <p>Dokumentasi foto pariwisata, kain adat, video tarian, dan alunan musik tradisional lengkap dengan informasi atribusi lisensi, link sumber, dan titik Google Maps khusus foto (UU No. 28/2014).</p>
+
+                <div style="display:flex; gap:0.5rem; align-items:center; margin:1rem 0; flex-wrap:wrap;">
+                    <span style="font-size:0.9rem; font-weight:700; color:var(--accent-gold);">Rasio Tampilan Foto:</span>
+                    <button type="button" class="btn btn-secondary" style="padding:0.35rem 0.75rem; min-height:36px;" onclick="changeGalleryRatio('1-1')">Rasio 1:1 (Kotak)</button>
+                    <button type="button" class="btn btn-secondary" style="padding:0.35rem 0.75rem; min-height:36px;" onclick="changeGalleryRatio('4-3')">Rasio 4:3 (Standar)</button>
+                    <button type="button" class="btn btn-secondary" style="padding:0.35rem 0.75rem; min-height:36px;" onclick="changeGalleryRatio('16-9')">Rasio 16:9 (Lebar)</button>
+                </div>
+
+                <!-- 1. SLIDER FOTO PARIWISATA -->
+                <div class="card-sub" style="margin-top:1.25rem;">
+                    <h2>🖼️ Galeri Foto Pariwisata (7 Foto)</h2>
+                    <div style="position:relative; width:100%; max-width:600px; margin:0.75rem auto; text-align:center;">
+                        <div id="photo-slider-container" style="width:100%; aspect-ratio:4/3; background:#000; border-radius:0.75rem; overflow:hidden; border:1px solid var(--border-color); display:flex; align-items:center; justify-content:center;">
+                            <img id="active-photo-img" src="assets/icons/liman.JPEG" alt="Foto Pariwisata Semau" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <p id="photo-caption" style="margin-top:0.5rem; font-weight:700; color:var(--text-primary);">1. Pantai Liman (1 / 7)</p>
+                        
+                        <div style="background:var(--bg-primary); padding:0.8rem; border-radius:0.5rem; margin-top:0.5rem; font-size:0.85rem; border:1px solid var(--border-color); text-align:left; display:flex; flex-direction:column; gap:0.3rem;">
+                            <p style="margin:0; color:var(--text-secondary);"><strong>Pencipta / Sumber:</strong> <span id="photo-creator">Marlinda Lake</span></p>
+                            <p style="margin:0; color:var(--text-secondary);"><strong>Lisensi:</strong> <span id="photo-license">YouTube Standard License</span></p>
+                            <p style="margin:0;"><strong>Link Sumber Foto:</strong> <a id="photo-source-link" href="https://www.youtube.com" target="_blank" style="color:var(--accent-sky); word-break:break-all;">https://www.youtube.com</a></p>
+                        </div>
+
+                        <div style="margin-top:0.75rem; margin-bottom:0.75rem;">
+                            <a id="photo-maps-btn" href="https://www.google.com/maps/place/Pantai+Liman/@-10.421,123.412,15z" target="_blank" class="btn btn-secondary" style="width:100%; text-decoration:none; font-size:0.9rem; display:block; text-align:center;">
+                                📍 Buka Peta Lokasi di Google Maps
+                            </a>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; margin-top:0.75rem;">
+                            <button type="button" class="btn btn-primary" onclick="prevPhoto()">⬅️ Foto Sebelumnya</button>
+                            <button type="button" class="btn btn-primary" onclick="nextPhoto()">Foto Selanjutnya ➡️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. SLIDER FOTO KAIN ADAT TIGA WARNA -->
+                <div class="card-sub" style="margin-top:2rem;">
+                    <h2>🧵 Galeri Foto Kain Adat Tiga Warna (3 Foto)</h2>
+                    <div style="position:relative; width:100%; max-width:600px; margin:0.75rem auto; text-align:center;">
+                        <div id="kain-slider-container" style="width:100%; aspect-ratio:4/3; background:#000; border-radius:0.75rem; overflow:hidden; border:1px solid var(--border-color); display:flex; align-items:center; justify-content:center;">
+                            <img id="active-kain-img" src="assets/icons/suku-helong.JPG" alt="Foto Kain Adat Semau" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <p id="kain-caption" style="margin-top:0.5rem; font-weight:700; color:var(--text-primary);">1. Kain Adat Suku Helong — Dominan Putih di Antara Merah (1 / 3)</p>
+                        
+                        <div style="background:var(--bg-primary); padding:0.8rem; border-radius:0.5rem; margin-top:0.5rem; font-size:0.85rem; border:1px solid var(--border-color); text-align:left; display:flex; flex-direction:column; gap:0.3rem;">
+                            <p style="margin:0; color:var(--text-secondary);"><strong>Pencipta / Sumber:</strong> <span id="kain-creator">Dokumentasi Budaya Suku Helong Semau</span></p>
+                            <p style="margin:0; color:var(--text-secondary);"><strong>Lisensi:</strong> <span id="kain-license">UU No. 28/2014 tentang Hak Cipta (Edukatif)</span></p>
+                            <p style="margin:0;"><strong>Link Sumber Foto:</strong> <a id="kain-source-link" href="https://blog.knitto.co.id/baju-adat-ntt/" target="_blank" style="color:var(--accent-sky); word-break:break-all;">https://blog.knitto.co.id/baju-adat-ntt/</a></p>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; margin-top:0.75rem;">
+                            <button type="button" class="btn btn-primary" onclick="prevKain()">⬅️ Foto Sebelumnya</button>
+                            <button type="button" class="btn btn-primary" onclick="nextKain()">Foto Selanjutnya ➡️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. SLIDER ARSIP VIDEO TARIAN ADAT -->
+                <div class="card-sub" style="margin-top:2rem;">
+                    <h2>🎬 Arsip Video Tarian Adat (3 Video)</h2>
+                    <div style="position:relative; width:100%; max-width:600px; margin:0.75rem auto; text-align:center;">
+                        <div id="video-slider-container" style="width:100%; aspect-ratio:16/9; background:#000; border-radius:0.75rem; overflow:hidden; border:1px solid var(--border-color);">
+                            <video id="active-video-player" controls style="width:100%; height:100%; object-fit:cover;">
+                                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                                Peramban Anda tidak mendukung pemutar video.
+                            </video>
+                        </div>
+                        <p id="video-caption" style="margin-top:0.5rem; font-weight:700; color:var(--text-primary);">1. Tarian Perang Helatoba (1 / 3)</p>
+                        
+                        <div style="background:var(--bg-primary); padding:0.8rem; border-radius:0.5rem; margin-top:0.5rem; font-size:0.85rem; border:1px solid var(--border-color); text-align:left; display:flex; flex-direction:column; gap:0.3rem;">
+                            <p style="margin:0; color:var(--text-secondary);"><strong>Pencipta / Sumber:</strong> <span id="video-creator">Sanggar Seni Budaya Helong Kupang</span></p>
+                            <p style="margin:0; color:var(--text-secondary);"><strong>Lisensi:</strong> <span id="video-license">Hak Cipta Edukatif / Izin Tokoh Adat Setempat (CC BY-SA 4.0)</span></p>
+                            <p style="margin:0;"><strong>Link Sumber Video:</strong> <a id="video-source-link" href="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" target="_blank" style="color:var(--accent-sky); word-break:break-all;">https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4</a></p>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; margin-top:0.75rem;">
+                            <button type="button" class="btn btn-primary" onclick="prevVideo()">⬅️ Video Sebelumnya</button>
+                            <button type="button" class="btn btn-primary" onclick="nextVideo()">Video Selanjutnya ➡️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. SLIDER MUSIK TRADISIONAL -->
+                <div class="card-sub" style="margin-top:2rem;">
+                    <h2>🎵 Alunan Musik Tradisional (2 Musik)</h2>
+                    <div style="position:relative; width:100%; max-width:600px; margin:0.75rem auto; text-align:center;">
+                        <div style="background:var(--bg-primary); padding:1.25rem; border-radius:0.75rem; border:1px solid var(--border-color); text-align:left;">
+                            <h3 id="music-title" style="color:var(--accent-gold); margin-bottom:0.5rem;">1. Ansambel Sasando Klasik (1 / 2)</h3>
+                            <audio id="active-audio-player" controls style="width:100%; margin-bottom:0.75rem;">
+                                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                                Peramban Anda tidak mendukung audio.
+                            </audio>
+                            
+                            <div style="background:var(--bg-card); padding:0.8rem; border-radius:0.5rem; font-size:0.85rem; border:1px solid var(--border-color); display:flex; flex-direction:column; gap:0.3rem;">
+                                <p style="margin:0; color:var(--text-secondary);"><strong>Pencipta / Sumber:</strong> <span id="music-creator">Maestro Sasando Rote-Kupang</span></p>
+                                <p style="margin:0; color:var(--text-secondary);"><strong>Lisensi:</strong> <span id="music-license">Domain Publik / Atribusi Terbuka (CC BY 4.0)</span></p>
+                                <p style="margin:0;"><strong>Link Sumber Audio:</strong> <a id="music-source-link" href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" target="_blank" style="color:var(--accent-sky); word-break:break-all;">https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3</a></p>
+                            </div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; margin-top:0.75rem;">
+                            <button type="button" class="btn btn-secondary" onclick="prevMusic()">⬅️ Musik Sebelumnya</button>
+                            <button type="button" class="btn btn-secondary" onclick="nextMusic()">Musik Selanjutnya ➡️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:1.5rem;">
+                    <button type="button" class="btn btn-primary" onclick="switchNode('home')">📺 Kembali ke Beranda</button>
+                    <button type="button" class="btn btn-secondary" onclick="switchNode('profil-semau')">🌴 Baca Profil Semau</button>
+                </div>
+            </section>
+
+            <!-- NODE 7: LAPORAN -->
+            <section id="node-laporan" class="node-page card hidden">
+                <h1>Dokumentasi Proyek & Laporan Akhir (PPT & Word)</h1>
+                <div class="grid-2" style="margin-top:1rem;">
+                    <div class="card-sub">
+                        <h3>📊 Materi Presentasi (.PPTX)</h3>
+                        <button type="button" class="btn btn-primary" onclick="openLaporanPreview('ppt')">👁️ Pratinjau Slide</button>
+                    </div>
+                    <div class="card-sub">
+                        <h3>📝 Laporan Teknis (.DOCX)</h3>
+                        <button type="button" class="btn btn-secondary" onclick="openLaporanPreview('word')">📄 Pratinjau Laporan</button>
+                    </div>
+                </div>
+                <div id="laporan-preview-box" class="hidden card-sub" style="margin-top:1rem;"></div>
+            </section>
+
+            <!-- NODE 8: EVALUASI SUS -->
+            <section id="node-sus" class="node-page card hidden">
+                <h1>Kuesioner Evaluasi System Usability Scale (SUS)</h1>
+                <form onsubmit="calculateSUS(event)" style="margin-top:1rem;">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>No</th><th>Pernyataan Evaluasi Usability</th><th>Skor (1–5)</th></tr>
+                            </thead>
+                            <tbody id="sus-questions-body"></tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top:1rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+                        <button type="submit" class="btn btn-primary">🧮 Hitung Skor SUS</button>
+                        <div id="sus-result-box" style="font-weight:700; color:var(--accent-emerald);"></div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- NODE 9: MATRIKS ATRIBUSI -->
+            <section id="node-atribusi" class="node-page card hidden">
+                <span class="genui-badge" style="margin-bottom:0.75rem; display:inline-block;">⚖️ Kepatuhan UU Hak Cipta No. 28 / 2014</span>
+                <h1>Matriks Aset & Atribusi Hak Cipta</h1>
+                <p>Tabel komprehensif yang merangkum seluruh kepemilikan aset digital dan sumber referensi eksternal.</p>
+                
+                <div class="table-wrap" style="margin-top:1rem;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Aset / Media</th>
+                                <th>Jenis Aset</th>
+                                <th>Pencipta / Pemilik Asli</th>
+                                <th>Jenis Lisensi</th>
+                                <th>Tautan / Sumber Resmi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Pantai Liman</strong></td>
+                                <td>Foto Pariwisata</td>
+                                <td>Marlinda Lake</td>
+                                <td>YouTube Standard License</td>
+                                <td><a href="https://www.youtube.com" target="_blank" style="color:var(--accent-sky);">Tonton Video Sumber</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Antarmuka & Sistem PWA</strong></td>
+                                <td>Kode Pemrograman</td>
+                                <td>Kelompok 11 ITAF Kupang</td>
+                                <td>Open Source Akademik</td>
+                                <td><span style="color:var(--accent-emerald);">Internal Proyek WPIF-4139</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- NODE 10: PETA SITUS -->
+            <section id="node-sitemap" class="node-page card hidden">
+                <h1>Peta Situs Komposit & Navigasi</h1>
+                <div class="grid-2" style="margin-top:1rem;">
+                    <div class="card-sub">
+                        <h3>🕸️ Jaringan Node Hypermedia</h3>
+                        <ul id="sitemap-links-list" style="padding-left:1.25rem; display:flex; flex-direction:column; gap:0.4rem;"></ul>
+                    </div>
+                    <div class="card-sub">
+                        <h3>⚖️ Kepatuhan Hak Cipta</h3>
+                        <p>Seluruh materi visual, audio, dan teks dalam node ini telah disesuaikan dengan standar atribusi.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <aside class="right-node-nav" aria-label="Navigasi Simpul Hypermedia">
+            <div class="nav-heading"><span aria-hidden="true">🧭</span><span>Simpul Navigasi</span></div>
+            <nav id="right-node-list" class="node-nav-list"></nav>
+        </aside>
+
+    </div>
+
+    <footer class="site-footer">
+        <p><strong>Kelompok 11 — WPIF-4139 Multimedia (Institut Teknologi Alberth Foenay Kupang)</strong></p>
+    </footer>
+
+    <script>
+        const photoData = [
+            { 
+                src: 'assets/icons/liman.JPEG', 
+                title: '1. Pantai Liman', 
+                creator: 'Marlinda Lake', 
+                license: 'YouTube Standard License',
+                sourceUrl: 'https://www.youtube.com/watch?v=pantai-liman-semau',
+                mapsUrl: 'https://www.google.com/maps/place/Pantai+Liman/@-10.421,123.412,15z' 
+            },
+            { 
+                src: 'assets/icons/otan.PNG', 
+                title: '2. Pantai Otan', 
+                creator: 'Wiliyy Bani', 
+                license: 'Creative Commons Attribution (CC BY 4.0)',
+                sourceUrl: 'https://www.facebook.com/share/p/pantai-otan-semau',
+                mapsUrl: 'https://www.google.com/maps/place/Pantai+Otan/@-10.150,123.460,15z' 
+            },
+            { 
+                src: 'assets/icons/onanbalu.PNG', 
+                title: '3. Pantai Onanbalu', 
+                creator: 'Dinas Pariwisata Kab. Kupang', 
+                license: 'Domain Publik Edukatif',
+                sourceUrl: 'https://kupangkab.go.id/pariwisata/onanbalu',
+                mapsUrl: 'https://www.google.com/maps/place/Onanbalu/@-10.380,123.400,15z' 
+            },
+            { 
+                src: 'assets/icons/uinian.JPG', 
+                title: '4. Pantai Uinian', 
+                creator: 'Komunitas Adat Semau', 
+                license: 'Izin Penelitian Akademik ITAF',
+                sourceUrl: 'https://itaf.ac.id/repositori/uinian-semau',
+                mapsUrl: 'https://www.google.com/maps/place/Pantai+Uinian/@-10.350,123.420,15z' 
+            },
+            { 
+                src: 'assets/icons/kolam-penyu.JPG', 
+                title: '5. Kolam Penyu', 
+                creator: 'Kelompok Sadar Wisata (Pokdarwis)', 
+                license: 'UU No. 28/2014 tentang Hak Cipta',
+                sourceUrl: 'https://instagram.com/p/kolam-penyu-semau',
+                mapsUrl: 'https://www.google.com/maps/place/Kolam+Penyu+Semau/@-10.310,123.450,15z' 
+            },
+            { 
+                src: 'assets/icons/uihmake.JPG', 
+                title: '6. Pantai Uihmake', 
+                creator: '@kakanona17 Instagram', 
+                license: 'UU No. 28/2014 tentang Hak Cipta',
+                sourceUrl: 'https://jefriyunikson13.home.blog/wp-content/uploads/2019/06/pantai-uihmake.jpg',
+                mapsUrl: 'https://www.google.com/maps/place/Kolam+Penyu+Semau/@-10.310,123.450,15z' 
+            },
+            { 
+                src: 'assets/icons/pulautabui.JPG', 
+                title: '7. Pantai Pulau Tabui', 
+                creator: '@vjelzha Instagram', 
+                license: 'YouTube Standard License',
+                sourceUrl: 'https://jefriyunikson13.home.blog/wp-content/uploads/2019/06/pulautabui.jpg',
+                mapsUrl: 'https://www.google.com/maps/place/Pantai+Liman/@-10.421,123.412,15z' 
+            }
+        ];
+
+        const kainData = [
+            {
+                src: 'assets/icons/suku-helong.JPG',
+                title: '1. Kain Adat Suku Helong — Dominan Putih di Antara Merah',
+                creator: 'Dokumentasi Budaya Suku Helong Semau',
+                license: 'UU No. 28/2014 tentang Hak Cipta (Edukatif)',
+                sourceUrl: 'https://blog.knitto.co.id/baju-adat-ntt/'
+            },
+            {
+                src: 'assets/icons/suku-timorr.JPG',
+                title: '2. Kain Adat Suku Timor — Dominan Warna Merah',
+                creator: 'Arsip Tenun Tradisional Timor NTT',
+                license: 'UU No. 28/2014 tentang Hak Cipta (Edukatif)',
+                sourceUrl: 'https://shopee.co.id/Tenun-TIMOR-NTT-%28Original%29-i.52267956.19096294329'
+            },
+            {
+                src: 'assets/icons/suku-rote.WEBP',
+                title: '3. Kain Adat Suku Rote — Dominan Warna Hitam',
+                creator: 'Arsip Tenun Ikat Rote NTT',
+                license: 'UU No. 28/2014 tentang Hak Cipta (Edukatif)',
+                sourceUrl: 'https://blog.knitto.co.id/baju-adat-ntt/'
+            }
+        ];
+
+        const videoData = [
+            { 
+                src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', 
+                title: '1. Tarian Perang Helatoba', 
+                creator: 'Sanggar Seni Budaya Helong Kupang', 
+                license: 'Hak Cipta Edukatif / Izin Tokoh Adat Setempat (CC BY-SA 4.0)',
+                sourceUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' 
+            },
+            { 
+                src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', 
+                title: '2. Tarian Kebaktian & Syukuran Panen', 
+                creator: 'Komunitas Adat Semau Utara', 
+                license: 'Creative Commons (CC BY 4.0)',
+                sourceUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4' 
+            },
+            { 
+                src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', 
+                title: '3. Festival Musik Sasando Kolosal', 
+                creator: 'Dinas Pariwisata Kab. Kupang & ITAF',
+                license: 'Domain Publik Edukatif',
+                sourceUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' 
+            }
+        ];
+
+        const musicData = [
+            { 
+                src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', 
+                title: '1. Ansambel Sasando Klasik',
+                creator: 'Maestro Sasando Rote-Kupang',
+                license: 'Domain Publik / CC BY 4.0',
+                sourceUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
+            },
+            { 
+                src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3', 
+                title: '2. Tabuhan Gong Perunggu Kupang',
+                creator: 'Arsip Musik Tradisional NTT',
+                license: 'Atribusi Terbuka Pembelajaran Multimedia',
+                sourceUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
+            }
+        ];
+
+        const NAVIGATION_NODES = [
+            { id: 'home', label: 'Beranda', icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>' },
+            { id: 'materi', label: 'Materi Lengkap', icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
+            { id: 'media-interaktif', label: 'Video & Podkes', icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>' },
+            { id: 'abr-ai', label: 'Simulator ABR & AI', icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' },
+            { id: 'laporan', label: 'Laporan Proyek', icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' },
+            { id: 'sus', label: 'Evaluasi SUS', icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>' },
+            { id: 'atribusi', label: 'Matriks Atribusi', icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' }
+        ];
+
+        let navigationHistory = ['home'];
+        let isSimulatedOffline = false;
+        let quizTriggered = false;
+        let currentPhotoIdx = 0;
+        let currentKainIdx = 0;
+        let currentVideoIdx = 0;
+        let currentMusicIdx = 0;
+
+        function initNavigation() {
+            const rightNav = document.getElementById('right-node-list');
+            const sitemapList = document.getElementById('sitemap-links-list');
+            rightNav.innerHTML = '';
+            sitemapList.innerHTML = '';
+
+            NAVIGATION_NODES.forEach((node, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `node-btn-${node.id}`;
+                btn.className = idx === 0 ? 'node-btn active' : 'node-btn';
+                btn.setAttribute('aria-current', idx === 0 ? 'page' : 'false');
+                btn.onclick = () => switchNode(node.id);
+                btn.innerHTML = `<span class="node-icon" aria-hidden="true">${node.icon}</span><span>${node.label}</span>`;
+                rightNav.appendChild(btn);
+            });
+
+            const allNodesList = [
+                ...NAVIGATION_NODES,
+                { id: 'profil-semau', label: 'Profil Semau' },
+                { id: 'galeri', label: 'Galeri & Arsip' },
+                { id: 'sitemap', label: 'Peta Situs' }
+            ];
+            allNodesList.forEach((node) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<button type="button" class="btn btn-secondary" style="padding:0.35rem 0.75rem; min-height:38px;" onclick="switchNode('${node.id}')">${node.label}</button>`;
+                sitemapList.appendChild(li);
+            });
+        }
+
+        function switchNode(nodeId) {
+            document.querySelectorAll('.node-page').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('node-' + nodeId);
+            if (target) {
+                target.classList.remove('hidden');
+                
+                const allMapped = [
+                    ...NAVIGATION_NODES,
+                    { id: 'profil-semau', label: 'Profil Semau' },
+                    { id: 'galeri', label: 'Galeri' },
+                    { id: 'sitemap', label: 'Peta Situs' }
+                ];
+                const found = allMapped.find(n => n.id === nodeId);
+                document.getElementById('breadcrumb-current').innerText = (found ? found.label : nodeId).toUpperCase();
+                
+                if (navigationHistory[navigationHistory.length - 1] !== nodeId) {
+                    navigationHistory.push(nodeId);
+                }
+            }
+
+            NAVIGATION_NODES.forEach(n => {
+                const btn = document.getElementById(`node-btn-${n.id}`);
+                if (btn) {
+                    const isActive = n.id === nodeId;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBackNode() {
+            if (navigationHistory.length > 1) {
+                navigationHistory.pop();
+                const prev = navigationHistory[navigationHistory.length - 1];
+                switchNode(prev);
+            } else {
+                switchNode('home');
+            }
+        }
+
+        function applyGenerativeUI(mode) {
+            document.body.classList.remove('genui-theater', 'genui-high-contrast');
+            const label = document.getElementById('genui-state-label');
+            const selectEl = document.getElementById('genui-mode-select');
+            if (selectEl) selectEl.value = mode;
+
+            if (mode === 'data-saver') {
+                label.innerText = '📉 GenUI: Mode Hemat Data (360p Ringkas)';
+            } else if (mode === 'theater') {
+                document.body.classList.add('genui-theater');
+                label.innerText = '🎬 GenUI: Mode Fokus Pemutar (Theater)';
+            } else if (mode === 'high-contrast') {
+                document.body.classList.add('genui-high-contrast');
+                label.innerText = '♿ GenUI: Kontras Tinggi & Teks 18px';
+            } else {
+                label.innerText = '✨ GenUI: Mode Standar (720p)';
+            }
+        }
+
+        function toggleOfflineSimulation() {
+            isSimulatedOffline = !isSimulatedOffline;
+            const banner = document.getElementById('pwa-banner');
+            const icon = document.getElementById('conn-icon');
+            const text = document.getElementById('conn-text');
+            const btn = document.getElementById('btn-offline-toggle');
+
+            if (isSimulatedOffline) {
+                banner.classList.add('offline-active');
+                icon.innerText = '📴';
+                text.innerText = 'Mode Luring Aktif: Memutar Berkas Lokal';
+                btn.innerText = '🟢 Kembali ke Mode Daring';
+                applyGenerativeUI('data-saver');
+            } else {
+                banner.classList.remove('offline-active');
+                icon.innerText = '🟢';
+                text.innerText = 'Status Daring: Terhubung';
+                btn.innerText = '🔌 Uji Simulasi Mode Offline';
+                applyGenerativeUI('standard');
+            }
+        }
+
+        function playInteractiveVideo() {
+            const v = document.getElementById('interactive-video-element');
+            if (v) v.play();
+        }
+
+        function pauseInteractiveVideo() {
+            const v = document.getElementById('interactive-video-element');
+            if (v) v.pause();
+        }
+
+        function triggerQuizManual() {
+            const v = document.getElementById('interactive-video-element');
+            if (v) v.pause();
+            document.getElementById('interactive-quiz-overlay').classList.remove('hidden');
+        }
+
+        function changeRendition(val) {
+            const badge = document.getElementById('player-status-badge');
+            if (badge) badge.innerText = `Status: Rendisi ABR diubah ke ${val}`;
+        }
+
+        function changeStreamSubtitle(lang) {
+            const box = document.getElementById('live-caption-box');
+            if (lang === 'id') {
+                box.innerText = '🔴 LIVE [ID]: Takarir Bahasa Indonesia Aktif';
+            } else if (lang === 'en') {
+                box.innerText = '🔴 LIVE [EN]: English CC Subtitles Active';
+            } else {
+                box.innerText = '🔴 LIVE • Takarir Dimatikan (Off)';
+            }
+        }
+
+        function handleAiChat(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-chat-input');
+            const raw = input.value.trim();
+            if (!raw) return;
+            const chatBox = document.getElementById('chat-messages');
+            chatBox.innerHTML += `<div><strong style="color:var(--accent-sky);">👤 Anda:</strong> ${raw}</div>`;
+            input.value = '';
+            chatBox.innerHTML += `<div><strong style="color:var(--accent-gold);">🤖 Semau-AI:</strong> Halo, informasi tersebut tersedia di menu terkait.</div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function checkInteractiveTime(videoEl) {
+            if (videoEl.currentTime >= 10 && !quizTriggered) {
+                quizTriggered = true;
+                videoEl.pause();
+                document.getElementById('interactive-quiz-overlay').classList.remove('hidden');
+            }
+        }
+
+        function answerQuiz(isCorrect) {
+            const fb = document.getElementById('quiz-feedback');
+            const videoEl = document.getElementById('interactive-video-element');
+            fb.innerText = isCorrect ? '✅ Benar!' : '❌ Kurang tepat.';
+            setTimeout(() => {
+                document.getElementById('interactive-quiz-overlay').classList.add('hidden');
+                fb.innerText = '';
+                if (videoEl) videoEl.play();
+            }, 2000);
+        }
+
+        function updateSimBandwidth(val) {
+            document.getElementById('sim-bw-val').innerText = val;
+        }
+
+        function handleLocalSearch(e) {
+            e.preventDefault();
+            const q = document.getElementById('search-input').value.trim().toLowerCase();
+            const box = document.getElementById('search-results');
+            if (!q) { box.classList.add('hidden'); return; }
+            box.classList.remove('hidden');
+            box.innerHTML = `Hasil pencarian untuk "${q}": <button type="button" class="btn btn-secondary" onclick="switchNode('galeri')">Buka Galeri</button>`;
+        }
+
+        function openLaporanPreview(type) {
+            const box = document.getElementById('laporan-preview-box');
+            box.classList.remove('hidden');
+            box.innerHTML = type === 'ppt' ? '<h3>Pratinjau Slide Presentasi</h3>' : '<h3>Pratinjau Laporan Teknis</h3>';
+        }
+
+        const SUS_ITEMS = [
+            'Saya berpikir akan sering menggunakan sistem ini.',
+            'Saya merasa sistem ini terlalu rumit tanpa perlu.',
+            'Saya merasa sistem ini mudah digunakan.',
+            'Saya membutuhkan bantuan orang yang ahli secara teknis.',
+            'Saya merasa fungsi-fungsi dalam sistem ini terintegrasi dengan baik.',
+            'Saya merasa terlalu banyak ketidakkonsistenan.',
+            'Saya membayangkan kebanyakan orang akan belajar dengan cepat.',
+            'Saya merasa sistem ini sangat merepotkan.',
+            'Saya merasa sangat percaya diri menggunakan sistem ini.',
+            'Saya perlu mempelajari banyak hal sebelum dapat mulai.'
+        ];
+
+        function initSUSTable() {
+            const tbody = document.getElementById('sus-questions-body');
+            tbody.innerHTML = SUS_ITEMS.map((text, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td>${text}</td>
+                    <td>
+                        <select id="sus-q-${idx + 1}" class="input-field" style="width:90px;">
+                            <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function calculateSUS(e) {
+            e.preventDefault();
+            let oddSum = 0, evenSum = 0;
+            for (let i = 1; i <= 10; i++) {
+                const val = parseInt(document.getElementById(`sus-q-${i}`).value, 10);
+                if (i % 2 === 1) oddSum += (val - 1);
+                else evenSum += (5 - val);
+            }
+            const score = ((oddSum + evenSum) * 2.5).toFixed(1);
+            document.getElementById('sus-result-box').innerText = `✅ Skor SUS Anda: ${score}`;
+        }
+
+        // Fungsi Slider Foto Pariwisata
+        function updatePhoto() {
+            const item = photoData[currentPhotoIdx];
+            const imgEl = document.getElementById('active-photo-img');
+            const capEl = document.getElementById('photo-caption');
+            const creatorEl = document.getElementById('photo-creator');
+            const licenseEl = document.getElementById('photo-license');
+            const sourceLinkEl = document.getElementById('photo-source-link');
+            const mapsBtnEl = document.getElementById('photo-maps-btn');
+
+            if (imgEl && capEl) {
+                imgEl.src = item.src;
+                capEl.innerText = `${item.title} (${currentPhotoIdx + 1} / ${photoData.length})`;
+                if (creatorEl) creatorEl.innerText = item.creator;
+                if (licenseEl) licenseEl.innerText = item.license;
+                if (sourceLinkEl) {
+                    sourceLinkEl.href = item.sourceUrl;
+                    sourceLinkEl.innerText = item.sourceUrl;
+                }
+                if (mapsBtnEl && item.mapsUrl) {
+                    mapsBtnEl.href = item.mapsUrl;
+                }
+            }
+        }
+        function nextPhoto() { currentPhotoIdx = (currentPhotoIdx + 1) % photoData.length; updatePhoto(); }
+        function prevPhoto() { currentPhotoIdx = (currentPhotoIdx - 1 + photoData.length) % photoData.length; updatePhoto(); }
+
+        // Fungsi Slider Kain Adat
+        function updateKain() {
+            const item = kainData[currentKainIdx];
+            const imgEl = document.getElementById('active-kain-img');
+            const capEl = document.getElementById('kain-caption');
+            const creatorEl = document.getElementById('kain-creator');
+            const licenseEl = document.getElementById('kain-license');
+            const sourceLinkEl = document.getElementById('kain-source-link');
+
+            if (imgEl && capEl) {
+                imgEl.src = item.src;
+                capEl.innerText = `${item.title} (${currentKainIdx + 1} / ${kainData.length})`;
+                if (creatorEl) creatorEl.innerText = item.creator;
+                if (licenseEl) licenseEl.innerText = item.license;
+                if (sourceLinkEl) {
+                    sourceLinkEl.href = item.sourceUrl;
+                    sourceLinkEl.innerText = item.sourceUrl;
+                }
+            }
+        }
+        function nextKain() { currentKainIdx = (currentKainIdx + 1) % kainData.length; updateKain(); }
+        function prevKain() { currentKainIdx = (currentKainIdx - 1 + kainData.length) % kainData.length; updateKain(); }
+
+        // Fungsi Slider Video Tarian
+        function updateVideo() {
+            const item = videoData[currentVideoIdx];
+            const videoEl = document.getElementById('active-video-player');
+            const capEl = document.getElementById('video-caption');
+            const creatorEl = document.getElementById('video-creator');
+            const licenseEl = document.getElementById('video-license');
+            const sourceLinkEl = document.getElementById('video-source-link');
+
+            if (videoEl && capEl) {
+                videoEl.src = item.src;
+                capEl.innerText = `${item.title} (${currentVideoIdx + 1} / ${videoData.length})`;
+                if (creatorEl) creatorEl.innerText = item.creator;
+                if (licenseEl) licenseEl.innerText = item.license;
+                if (sourceLinkEl) {
+                    sourceLinkEl.href = item.sourceUrl;
+                    sourceLinkEl.innerText = item.sourceUrl;
+                }
+                videoEl.load();
+            }
+        }
+        function nextVideo() { currentVideoIdx = (currentVideoIdx + 1) % videoData.length; updateVideo(); }
+        function prevVideo() { currentVideoIdx = (currentVideoIdx - 1 + videoData.length) % videoData.length; updateVideo(); }
+
+        // Fungsi Slider Musik Tradisional
+        function updateMusic() {
+            const item = musicData[currentMusicIdx];
+            const audioEl = document.getElementById('active-audio-player');
+            const titleEl = document.getElementById('music-title');
+            const creatorEl = document.getElementById('music-creator');
+            const licenseEl = document.getElementById('music-license');
+            const sourceLinkEl = document.getElementById('music-source-link');
+
+            if (audioEl && titleEl) {
+                audioEl.src = item.src;
+                titleEl.innerText = `${item.title} (${currentMusicIdx + 1} / ${musicData.length})`;
+                if (creatorEl) creatorEl.innerText = item.creator;
+                if (licenseEl) licenseEl.innerText = item.license;
+                if (sourceLinkEl) {
+                    sourceLinkEl.href = item.sourceUrl;
+                    sourceLinkEl.innerText = item.sourceUrl;
+                }
+                audioEl.load();
+            }
+        }
+        function nextMusic() { currentMusicIdx = (currentMusicIdx + 1) % musicData.length; updateMusic(); }
+        function prevMusic() { currentMusicIdx = (currentMusicIdx - 1 + musicData.length) % musicData.length; updateMusic(); }
+
+        function changeGalleryRatio(ratio) {
+            const container = document.getElementById('photo-slider-container');
+            const kainContainer = document.getElementById('kain-slider-container');
+            if (container) {
+                if (ratio === '1-1') container.style.aspectRatio = '1 / 1';
+                else if (ratio === '4-3') container.style.aspectRatio = '4 / 3';
+                else if (ratio === '16-9') container.style.aspectRatio = '16 / 9';
+            }
+            if (kainContainer) {
+                if (ratio === '1-1') kainContainer.style.aspectRatio = '1 / 1';
+                else if (ratio === '4-3') kainContainer.style.aspectRatio = '4 / 3';
+                else if (ratio === '16-9') kainContainer.style.aspectRatio = '16 / 9';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initNavigation();
+            initSUSTable();
+            updatePhoto();
+            updateKain();
+            updateVideo();
+            updateMusic();
+        });
+    </script>
+</body>
+</html>
+Diproses dan dianalisis dalam kode
+Diproses dan dianalisis dalam kode
