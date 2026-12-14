@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIRTUAL LAB WEB &amp; STREAMING MULTIMEDIA – FESTIVAL BUDAYA SEMAU</title>
+    <style>
+        :root {
+            --bg-deep: #050811;
+            --bg-main: #0b1224;
+            --bg-panel: #111c36;
+            --bg-soft: #172647;
+            --border: #2b3f6b;
+            --gold: #f59e0b;
+            --gold-bright: #fbbf24;
+            --sky: #38bdf8;
+            --emerald: #34d399;
+            --rose: #fb7185;
+            --white: #f8fafc;
+            --text-sub: #cbd5e1;
+            --text-dim: #94a3b8;
+            --font-base: 16px;
+            --sidebar-w: 270px;
+        }
+
+        body.high-contrast {
+            --bg-deep: #000000;
+            --bg-main: #000000;
+            --bg-panel: #080808;
+            --bg-soft: #141414;
+            --border: #fbbf24;
+            --white: #ffffff;
+            --text-sub: #fef08a;
+            --text-dim: #fde68a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: var(--font-base);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--white);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            line-height: 1.55;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        *:focus-visible {
+            outline: 3px solid var(--sky);
+            outline-offset: 2px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 12px;
+            z-index: 1000;
+            background: var(--gold);
+            color: #050811;
+            padding: 10px 16px;
+            font-weight: 800;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+        .skip-link:focus {
+            top: 12px;
+        }
+
+        .app-shell {
+            display: grid;
+            grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        aside.sidebar {
+            background: var(--bg-deep);
+            border-right: 1px solid var(--border);
+            padding: 18px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .brand-card {
+            background: linear-gradient(145deg, #102042, #090f1f);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f59e0b, #b45309);
+            color: #050811;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.95rem;
+        }
+        .brand-name {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            line-height: 1.25;
+        }
+        .brand-meta {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+        }
+
+        .progress-box {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+            color: var(--text-sub);
+        }
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: #070d1b;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--emerald));
+            width: 10%;
+            transition: width 0.25s ease;
+        }
+
+        nav.side-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .nav-item {
+            width: 100%;
+            min-height: 44px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-sub);
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .nav-item:hover {
+            background: var(--bg-panel);
+            border-color: var(--border);
+            color: var(--white);
+        }
+        .nav-item.active {
+            background: rgba(245, 158, 11, 0.16);
+            border-color: var(--gold);
+            color: var(--gold-bright);
+        }
+        .nav-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: #475569;
+            flex-shrink: 0;
+        }
+        .nav-dot.done {
+            background: var(--emerald);
+        }
+
+        .main-col {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header.topbar {
+            background: rgba(5, 8, 17, 0.92);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 22px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .topbar-title h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            line-height: 1.25;
+        }
+        .topbar-title p {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .mobile-toggle {
+            display: none;
+        }
+
+        main.workspace {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 22px 44px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .subpanel {
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+        }
+        .hero {
+            background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.22), transparent 55%),
+                        linear-gradient(135deg, #070d1d 0%, #152548 100%);
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        h3 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+        p.lead {
+            color: var(--text-sub);
+            font-size: 0.94rem;
+            margin-bottom: 12px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 12px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 10px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid var(--sky);
+            color: var(--sky);
+            background: rgba(56, 189, 248, 0.12);
+        }
+        .badge.gold {
+            border-color: var(--gold);
+            color: var(--gold-bright);
+            background: rgba(245, 158, 11, 0.14);
+        }
+        .badge.ok {
+            border-color: var(--emerald);
+            color: var(--emerald);
+            background: rgba(52, 211, 153, 0.12);
+        }
+        .badge.warn {
+            border-color: var(--rose);
+            color: var(--rose);
+            background: rgba(251, 113, 133, 0.12);
+        }
+
+        .btn {
+            min-height: 44px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.12s ease, opacity 0.15s ease;
+        }
+        .btn:hover {
+            opacity: 0.93;
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: #050811;
+        }
+        .btn-outline {
+            background: var(--bg-soft);
+            border-color: var(--border);
+            color: var(--white);
+        }
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold-bright);
+        }
+        .btn-sm {
+            min-height: 36px;
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            min-height: 42px;
+            background: var(--bg-deep);
+            color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 8px 11px;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        textarea.code-editor {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            min-height: 140px;
+        }
+
+        .stat-val {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            margin-top: 2px;
+        }
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+
+        .pipeline-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .pipe-step {
+            width: 100%;
+            text-align: left;
+            background: var(--bg-deep);
+            border: 1px solid var(--border);
+            color: var(--white);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .pipe-step.active {
+            border-color: var(--gold);
+            background: rgba(245, 158, 11, 0.16);
+            color: var(--gold-bright);
+        }
+        .pipe-arrow {
+            text-align: center;
+            color: var(--gold);
+            font-size: 0.9rem;
+            line-height: 1;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th, td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: var(--bg-deep);
+            color: var(--gold-bright);
+            font-weight: 700;
+        }
+
+        .video-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #02050c;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-stage video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .caption-bar {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 48px;
+            background: rgba(5, 8, 17, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .chart-box {
+            width: 100%;
+            height: 220px;
+            background: var(--bg-deep);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        pre.tree-box {
+            background: var(--bg-deep);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.8rem;
+            color: var(--sky);
+            overflow-x: auto;
+        }
+
+        .toast {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            background: #071126;
+            border: 1px solid var(--gold);
+            color: var(--white);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 200;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .view-section {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .view-section.active {
+            display: flex;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        ul.clean-list {
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            color: var(--text-sub);
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 920px) {
+            .app-shell {
+                grid-template-columns: 1fr;
+            }
+            aside.sidebar {
+                display: none;
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 280px;
+                z-index: 120;
+                box-shadow: 12px 0 36px rgba(0, 0, 0, 0.65);
+            }
+            aside.sidebar.open {
+                display: flex;
+            }
+            .mobile-toggle {
+                display: inline-flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#lab-main" class="skip-link">Lompati ke area praktikum</a>
+
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar" aria-label="Menu Laboratorium Virtual">
+            <div class="brand-card">
+                <div class="brand-mark" aria-hidden="true">FBS</div>
+                <div>
+                    <div class="brand-name">VIRTUAL LAB SEMAU</div>
+                    <div class="brand-meta">ITAF Kupang · WPIF-4139</div>
+                </div>
+            </div>
+
+            <div class="progress-box">
+                <div class="progress-top">
+                    <span>Progres Praktikum</span>
+                    <strong id="progress-label">1 / 10</strong>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" id="progress-bar-wrap">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <nav id="side-menu" class="side-menu"></nav>
+        </aside>
+
+        <div class="main-col">
+            <header class="topbar">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <button type="button" class="btn btn-outline btn-sm mobile-toggle" id="btn-mobile-menu" aria-label="Buka menu navigasi">Menu</button>
+                    <div class="topbar-title">
+                        <h1>VIRTUAL LAB WEB &amp; STREAMING MULTIMEDIA – FESTIVAL BUDAYA SEMAU</h1>
+                        <p>Laboratorium Praktik Pengolahan Video, Streaming Adaptif, Segmentasi FFmpeg, dan Teknologi Web Multimedia</p>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span id="global-mode-badge" class="badge gold">Mode Simulasi &amp; Uji Lokal</span>
+                    <span id="global-score-badge" class="badge ok">Kuis: Belum Dinilai</span>
+                </div>
+            </header>
+
+            <main id="lab-main" class="workspace" tabindex="-1">
+
+                <!-- 1. BERANDA LAB VIRTUAL -->
+                <section id="view-beranda" class="view-section active">
+                    <div class="hero">
+                        <span class="badge gold" style="margin-bottom:8px;">Studi Kasus Budaya · Pulau Semau, Kabupaten Kupang, NTT</span>
+                        <h2>Ruang Praktikum Web &amp; Streaming Adaptif (HLS/DASH)</h2>
+                        <p class="lead">
+                            Laboratorium terintegrasi untuk dokumentasi dan penyiaran <strong>Festival Budaya Semau</strong> (Nusa Bungtilu: tenun Suku Helong, Timor, dan Rote, musik Sasando, serta panggung Pantai Otan). Seluruh modul membedakan secara jujur antara <em>simulasi di peramban</em>, <em>pengujian berkas lokal</em>, dan <em>streaming HTTP/HLS sungguhan</em>.
+                        </p>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                            <button type="button" class="btn btn-gold" data-goto="pipeline">Mulai Modul 1: Pipeline</button>
+                            <button type="button" class="btn btn-outline" data-goto="ffmpeg">Buka Ruang FFmpeg</button>
+                            <button type="button" class="btn btn-outline" data-goto="abr">Jalankan Simulator ABR</button>
+                            <button type="button" class="btn btn-outline" id="btn-mark-beranda">Tandai Selesai</button>
+                        </div>
+                    </div>
+
+                    <div class="grid-4">
+                        <div class="subpanel">
+                            <div class="stat-label">Modul Selesai</div>
+                            <div id="kpi-done" class="stat-val">1 / 10</div>
+                        </div>
+                        <div class="subpanel">
+                            <div class="stat-label">Target Segmentasi</div>
+                            <div class="stat-val">25 × 2 dtk</div>
+                        </div>
+                        <div class="subpanel">
+                            <div class="stat-label">Rendisi HLS</div>
+                            <div class="stat-val">360p–720p</div>
+                        </div>
+                        <div class="subpanel">
+                            <div class="stat-label">Batas Paket Luring</div>
+                            <div class="stat-val">&le; 50 MB</div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Status Setiap Modul Praktikum</h3>
+                        <div id="module-status-grid" class="grid-3" style="margin-top:10px;"></div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Aset Budaya Terintegrasi (Website Festival Budaya Semau)</h3>
+                        <div class="grid-3" style="margin-top:10px;">
+                            <div class="subpanel">
+                                <strong>Video Sumber Acara</strong>
+                                <p style="font-size:0.84rem; color:var(--text-sub); margin-top:4px;">Cuplikan liputan 50 detik dari <code>assets/icons/live-semau.mp4</code> (21,9 MB) dan aliran HLS <code>assets/hls/master.m3u8</code> (sumber iNews NTT).</p>
+                            </div>
+                            <div class="subpanel">
+                                <strong>Audio &amp; Podkes Lokal</strong>
+                                <p style="font-size:0.84rem; color:var(--text-sub); margin-top:4px;">Petikan <code>assets/icons/sasando.mp3</code>, gong perunggu, dan episode bincang filosofi <em>Nusa Bungtilu</em> lengkap dengan transkrip teks.</p>
+                            </div>
+                            <div class="subpanel">
+                                <strong>Galeri &amp; Kain Adat</strong>
+                                <p style="font-size:0.84rem; color:var(--text-sub); margin-top:4px;">Arsip 7 destinasi wisata Pulau Semau (Pantai Liman, Otan, Onanbalu, Uinian, Uisimu, Uih Make, Pulau Tabui) serta tenun tiga warna.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. MODUL 1: TUJUAN DAN PIPELINE -->
+                <section id="view-pipeline" class="view-section">
+                    <div class="panel">
+                        <span class="badge gold">Modul 1 · Wajib</span>
+                        <h2>Tujuan Praktikum dan Arsitektur Streaming Multimedia</h2>
+                        <p class="lead">Klik setiap tahap diagram di bawah untuk melihat input, output, serta peran teknisnya dalam penyiaran Festival Budaya Semau.</p>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                            <button type="button" class="btn btn-gold" id="btn-run-pipeline">Mulai Simulasi Pipeline</button>
+                            <button type="button" class="btn btn-outline" id="btn-reset-pipeline">Reset Tahap</button>
+                            <button type="button" class="btn btn-outline" data-complete="pipeline">Tandai Modul 1 Selesai</button>
+                        </div>
+
+                        <div class="grid-2">
+                            <div id="pipeline-diagram" class="pipeline-flow"></div>
+                            <div class="subpanel" style="display:flex; flex-direction:column; gap:10px;">
+                                <span id="pipe-step-badge" class="badge">Tahap 1 / 10</span>
+                                <h3 id="pipe-detail-title">SUMBER VIDEO FESTIVAL BUDAYA SEMAU</h3>
+                                <p id="pipe-detail-desc" style="font-size:0.9rem; color:var(--text-sub);"></p>
+                                <div class="panel" style="padding:12px;">
+                                    <div style="font-size:0.82rem; color:var(--text-dim);">Input Tahap</div>
+                                    <div id="pipe-detail-in" style="font-size:0.88rem; font-weight:700; margin-bottom:8px;"></div>
+                                    <div style="font-size:0.82rem; color:var(--text-dim);">Output Tahap</div>
+                                    <div id="pipe-detail-out" style="font-size:0.88rem; font-weight:700; color:var(--emerald);"></div>
+                                </div>
+                                <div class="panel" style="padding:12px;">
+                                    <h3 style="font-size:0.92rem;">Spesifikasi Sumber Praktikum</h3>
+                                    <ul class="clean-list">
+                                        <li>Berkas: <code>assets/icons/live-semau.mp4</code> (21,9 MB)</li>
+                                        <li>Durasi uji segmentasi: <code>50 detik</code> (25 fps, 25 I-keyframe)</li>
+                                        <li>Codec video: <code>H.264 / AVC (yuv420p)</code></li>
+                                        <li>Codec audio: <code>AAC Stereo</code></li>
+                                        <li>Rendisi keluaran: <code>360p</code>, <code>480p</code> (1221,6 kb/s), <code>720p</code> (2232,5 kb/s)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Ringkasan Materi Inti Modul 1</h3>
+                        <div class="grid-3" style="margin-top:8px;">
+                            <div class="subpanel"><strong>1–3. Web, Streaming, HLS &amp; DASH</strong><p style="font-size:0.84rem; color:var(--text-sub); margin-top:4px;">Web multimedia memadukan teks, citra, audio, dan video; HLS (<code>.m3u8</code> + <code>.ts</code>) dan DASH (<code>.mpd</code> + <code>.m4s</code>) memecah media agar adaptif terhadap jaringan.</p></div>
+                            <div class="subpanel"><strong>4–6. Sumber, H.264 &amp; AAC</strong><p style="font-size:0.84rem; color:var(--text-sub); margin-top:4px;">Cuplikan Festival Budaya Semau dikodekan ulang dengan H.264 (<code>yuv420p</code>) agar kompatibel luas dan audio AAC agar ringan.</p></div>
+                            <div class="subpanel"><strong>7–9. Segmentasi, Distribusi &amp; Pemutar</strong><p style="font-size:0.84rem; color:var(--text-sub); margin-top:4px;">Segmen 2 detik disajikan peladen HTTP lokal/HTTPS dan dirangkai kembali di elemen <code>&lt;video&gt;</code> melalui <code>hls.js</code>.</p></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. MODUL 2: LABORATORIUM FFMPEG -->
+                <section id="view-ffmpeg" class="view-section">
+                    <div class="panel">
+                        <span class="badge gold">Modul 2 · Wajib (Simulasi + Perintah Terminal Lokal)</span>
+                        <h2>Laboratorium Pengolahan dan Segmentasi Video Menggunakan FFmpeg</h2>
+                        <p class="lead">
+                            Peramban tidak menjalankan biner FFmpeg secara langsung. Gunakan editor di bawah untuk menyalin perintah ke terminal lokal (PowerShell/Bash), lalu jalankan <strong>Simulasi Segmentasi</strong> untuk memeriksa perhitungan segmen dan batas paket luring <code>&le; 50 MB</code>.
+                        </p>
+
+                        <div class="grid-2">
+                            <div class="subpanel">
+                                <h3>Editor Perintah FFmpeg (50 detik · 25 × 2 dtk)</h3>
+                                <textarea id="ffmpeg-cmd-editor" class="code-editor" aria-label="Editor perintah FFmpeg">ffmpeg -y -t 50 -i "assets/icons/live-semau.mp4" ^
+  -filter_complex "[0:v]split=3[v1][v2][v3];[v1]scale=640:360[v360];[v2]scale=854:480[v480];[v3]scale=1280:720[v720]" ^
+  -map "[v360]" -map 0:a:0 -c:v libx264 -pix_fmt yuv420p -g 50 -keyint_min 50 -sc_threshold 0 -b:v 600k -c:a aac -hls_time 2 -hls_list_size 0 -hls_segment_filename "assets/hls/360p/seg_%03d.ts" "assets/hls/360p/index.m3u8" ^
+  -map "[v480]" -map 0:a:0 -c:v libx264 -pix_fmt yuv420p -g 50 -keyint_min 50 -sc_threshold 0 -b:v 1200k -c:a aac -hls_time 2 -hls_list_size 0 -hls_segment_filename "assets/hls/480p/seg_%03d.ts" "assets/hls/480p/index.m3u8" ^
+  -map "[v720]" -map 0:a:0 -c:v libx264 -pix_fmt yuv420p -g 50 -keyint_min 50 -sc_threshold 0 -b:v 2200k -c:a aac -hls_time 2 -hls_list_size 0 -hls_segment_filename "assets/hls/720p/seg_%03d.ts" "assets/hls/720p/index.m3u8"</textarea>
+                                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                                    <button type="button" class="btn btn-gold" id="btn-copy-ffmpeg">Salin Perintah FFmpeg</button>
+                                    <button type="button" class="btn btn-outline" id="btn-sim-ffmpeg">Jalankan Simulasi Segmentasi</button>
+                                    <button type="button" class="btn btn-outline" data-complete="ffmpeg">Tandai Modul 2 Selesai</button>
+                                </div>
+                                <p id="ffmpeg-copy-status" role="status" aria-live="polite" style="font-size:0.82rem; color:var(--emerald); margin-top:8px;"></p>
+                            </div>
+
+                            <div class="subpanel">
+                                <h3>Struktur Folder Keluaran</h3>
+                                <pre class="tree-box">assets/
+  icons/
+    live-semau.mp4   (21,9 MB · sumber asli)
+  hls/
+    master.m3u8      (playlist induk 3 rendisi)
+    360p/
+      index.m3u8
+      seg_000.ts ... seg_024.ts
+    480p/
+      index.m3u8
+      seg_000.ts ... seg_024.ts
+    720p/
+      index.m3u8
+      seg_000.ts ... seg_024.ts</pre>
+                                <div style="margin-top:10px; font-size:0.84rem; color:var(--text-sub);">
+                                    <strong>Perbandingan Sebelum vs Sesudah (Simulasi Kalkulasi Bitrate):</strong>
+                                    <div id="ffmpeg-summary" style="margin-top:6px;">Tekan <em>Jalankan Simulasi Segmentasi</em> untuk menghitung ukuran 25 segmen tiap rendisi.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="ffmpeg-segments-wrap" class="table-wrap hidden" style="margin-top:14px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Segmen</th>
+                                        <th>Rentang Waktu</th>
+                                        <th>360p (600 kb/s)</th>
+                                        <th>480p (1221,6 kb/s)</th>
+                                        <th>720p (2232,5 kb/s)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ffmpeg-segments-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. MODUL 3: SIMULATOR ABR -->
+                <section id="view-abr" class="view-section">
+                    <div class="panel">
+                        <span class="badge gold">Modul 3 · Wajib (Perhitungan MA-3 Nyata)</span>
+                        <h2>Laboratorium Simulasi Adaptive Bitrate Streaming (ABR)</h2>
+                        <p class="lead">Keputusan kualitas dihitung langsung dengan JavaScript memakai rata-rata bergerak 3 segmen terakhir (<code>MA-3</code>).</p>
+
+                        <div class="grid-2">
+                            <div class="subpanel">
+                                <label for="abr-bw-slider" style="display:block; font-size:0.88rem; margin-bottom:4px;">
+                                    <strong>Kecepatan Jaringan:</strong> <span id="abr-bw-label" style="color:var(--gold-bright);">2.4</span> Mbps
+                                </label>
+                                <input id="abr-bw-slider" type="range" min="0.4" max="5.0" step="0.1" value="2.4" style="width:100%; margin:8px 0;">
+                                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+                                    <button type="button" class="btn btn-outline btn-sm" data-bw="0.7">&lt; 1,0 Mbps (0,7)</button>
+                                    <button type="button" class="btn btn-outline btn-sm" data-bw="1.5">1,0–2,0 Mbps (1,5)</button>
+                                    <button type="button" class="btn btn-outline btn-sm" data-bw="2.8">&ge; 2,0 Mbps (2,8)</button>
+                                </div>
+
+                                <div class="grid-2">
+                                    <div>
+                                        <label for="abr-stability" style="font-size:0.82rem; color:var(--text-dim);">Kondisi Jaringan</label>
+                                        <select id="abr-stability">
+                                            <option value="stable">Stabil</option>
+                                            <option value="unstable">Tidak Stabil (Fluktuatif)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="abr-manual-q" style="font-size:0.82rem; color:var(--text-dim);">Kualitas Manual / Target</label>
+                                        <select id="abr-manual-q">
+                                            <option value="360p">360p (600 kb/s)</option>
+                                            <option value="480p">480p (1221,6 kb/s)</option>
+                                            <option value="720p" selected>720p (2232,5 kb/s)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+                                    <button type="button" class="btn btn-gold" id="btn-abr-start">MULAI SIMULASI</button>
+                                    <button type="button" class="btn btn-outline" id="btn-abr-measure">UKUR BANDWIDTH</button>
+                                    <button type="button" class="btn btn-outline" id="btn-abr-switch">GANTI KUALITAS</button>
+                                    <button type="button" class="btn btn-outline" id="btn-abr-reset">RESET SIMULASI</button>
+                                    <button type="button" class="btn btn-outline" data-complete="abr">Tandai Selesai</button>
+                                </div>
+                            </div>
+
+                            <div class="subpanel">
+                                <div class="grid-2" style="margin-bottom:10px;">
+                                    <div>
+                                        <div class="stat-label">Throughput Segmen</div>
+                                        <div id="abr-out-tp" class="stat-val">2,40 Mbps</div>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label">Rata-Rata MA-3</div>
+                                        <div id="abr-out-ma" class="stat-val" style="color:var(--emerald);">2,40 Mbps</div>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label">Waktu Unduh (2 dtk)</div>
+                                        <div id="abr-out-time" style="font-weight:800; color:var(--sky);">1,86 dtk</div>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label">Rekomendasi / Buffering</div>
+                                        <div id="abr-out-rec" style="font-weight:800; color:var(--gold-bright);">720p · Lancar</div>
+                                    </div>
+                                </div>
+                                <div id="abr-reason" style="font-size:0.84rem; color:var(--text-sub); margin-bottom:8px;">
+                                    Alasan: Throughput rata-rata MA-3 &ge; 2,0 Mbps sehingga aman memutar 720p.
+                                </div>
+                                <div class="chart-box">
+                                    <svg id="abr-chart" viewBox="0 0 500 180" width="100%" height="100%" role="img" aria-label="Grafik perubahan bandwidth dan rata-rata bergerak MA-3"></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap" style="margin-top:12px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Segmen</th>
+                                        <th>Throughput</th>
+                                        <th>MA-3</th>
+                                        <th>Waktu Unduh</th>
+                                        <th>Resolusi</th>
+                                        <th>Alasan Perpindahan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="abr-log-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. MODUL 4A/4B: UJI MODE OFFLINE & PWA -->
+                <section id="view-offline" class="view-section">
+                    <div class="panel">
+                        <span class="badge gold">Modul 4 · PWA, Service Worker &amp; Cache Storage</span>
+                        <h2>Laboratorium Mode Luring (Offline) dan Penyimpanan Lokal</h2>
+                        <p class="lead">
+                            Status jaringan asli dari peramban (<code>navigator.onLine</code>) dipisahkan secara tegas dari tombol <strong>Simulasi Offline</strong> agar pengujian tetap transparan.
+                        </p>
+
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                            <button type="button" class="btn btn-gold" id="btn-test-conn">UJI KONEKSI</button>
+                            <button type="button" class="btn btn-outline" id="btn-sim-off">AKTIFKAN MODE OFFLINE</button>
+                            <button type="button" class="btn btn-outline" id="btn-sim-on">AKTIFKAN MODE ONLINE</button>
+                            <button type="button" class="btn btn-outline" id="btn-test-sw">UJI SERVICE WORKER</button>
+                            <button type="button" class="btn btn-outline" id="btn-test-local-vid">UJI PEMUTARAN VIDEO LOKAL</button>
+                            <button type="button" class="btn btn-outline" data-complete="offline">Tandai Selesai</button>
+                        </div>
+
+                        <div class="grid-3">
+                            <div class="subpanel">
+                                <div class="stat-label">Koneksi Peramban Asli</div>
+                                <div id="off-real-status" style="font-weight:800; margin-top:4px;">Memeriksa...</div>
+                            </div>
+                            <div class="subpanel">
+                                <div class="stat-label">Status Simulasi Lab</div>
+                                <div id="off-sim-status" style="font-weight:800; margin-top:4px; color:var(--emerald);">Daring (Normal)</div>
+                            </div>
+                            <div class="subpanel">
+                                <div class="stat-label">Service Worker &amp; Cache</div>
+                                <div id="off-sw-status" style="font-weight:800; margin-top:4px; color:var(--sky);">Belum diperiksa</div>
+                            </div>
+                        </div>
+
+                        <div id="off-diagnostic-log" class="subpanel" style="margin-top:12px; font-size:0.86rem; color:var(--text-sub);">
+                            Pilih salah satu tombol di atas untuk menjalankan pemeriksaan koneksi, Service Worker (<code>sw.js</code>), Cache Storage, atau pemutar video lokal.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. MODUL 4C: AKSESIBILITAS MULTIMEDIA -->
+                <section id="view-a11y" class="view-section">
+                    <div class="panel">
+                        <span class="badge gold">Modul 4 · WebVTT &amp; WCAG 2.1 Level AA</span>
+                        <h2>Aksesibilitas Multimedia: Takarir WebVTT, Kontras &amp; Transkrip</h2>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; align-items:center;">
+                            <label for="vtt-lang" style="font-size:0.85rem;">Takarir (CC):</label>
+                            <select id="vtt-lang" style="width:auto;">
+                                <option value="id" selected>Bahasa Indonesia (ID)</option>
+                                <option value="en">English (EN)</option>
+                                <option value="off">Mati (Off)</option>
+                            </select>
+                            <label for="font-scale" style="font-size:0.85rem;">Ukuran Teks:</label>
+                            <select id="font-scale" style="width:auto;">
+                                <option value="16px" selected>Normal (16 px)</option>
+                                <option value="18px">Besar (18 px)</option>
+                                <option value="20px">Ekstra (20 px)</option>
+                            </select>
+                            <button type="button" class="btn btn-outline" id="btn-toggle-hc">Kontras Tinggi</button>
+                            <button type="button" class="btn btn-outline" data-complete="a11y">Tandai Selesai</button>
+                        </div>
+
+                        <div class="video-stage">
+                            <video id="lab-video" controls muted playsinline preload="none">
+                                <track id="lab-track-id" kind="captions" srclang="id" label="Bahasa Indonesia" default>
+                                <track id="lab-track-en" kind="captions" srclang="en" label="English">
+                            </video>
+                            <div id="lab-caption-bar" class="caption-bar" aria-live="polite">
+                                [ID]: Selamat datang di Siaran Festival Budaya Semau — Panggung Pantai Otan.
+                            </div>
+                        </div>
+
+                        <div class="grid-2" style="margin-top:12px;">
+                            <div class="subpanel">
+                                <h3>Transkrip Audio (Bincang Budaya Semau)</h3>
+                                <p style="font-size:0.85rem; color:var(--text-sub);">
+                                    <strong>Penyiar:</strong> Selamat datang di Bincang Budaya Semau bersama Kelompok 11 ITAF Kupang.<br>
+                                    <strong>Narasumber:</strong> Nama asli Pulau Semau adalah <em>Nusa Bungtilu</em> (Pulau Bunga Tiga Warna), melambangkan kapas tenun Suku Helong (putih-merah), Suku Timor (merah), dan Suku Rote (hitam).
+                                </p>
+                            </div>
+                            <div class="subpanel">
+                                <h3>Pemeriksaan Teks Alternatif (alt) &amp; Keyboard</h3>
+                                <ul class="clean-list">
+                                    <li>Pantai Liman: <code>alt="Hamparan pasir putih dan bukit Pantai Liman, Pulau Semau"</code></li>
+                                    <li>Pantai Otan: <code>alt="Panggung utama Festival Budaya Semau di Pantai Otan"</code></li>
+                                    <li>Kain Adat: <code>alt="Tenun ikat tiga warna Nusa Bungtilu Suku Helong, Timor, dan Rote"</code></li>
+                                    <li>Navigasi papan ketik: tekan <code>Tab</code> untuk berpindah kontrol dengan cincin fokus biru terang.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. TROUBLESHOOTING -->
+                <section id="view-troubleshooting" class="view-section">
+                    <div class="panel">
+                        <span class="badge gold">Bagian C · 10 Kasus Praktikum</span>
+                        <h2>Troubleshooting Streaming Adaptif &amp; PWA</h2>
+                        <p class="lead">Setiap kasus dilengkapi penjelasan, penyebab, langkah pemeriksaan, solusi, serta tombol <strong>Uji Ulang</strong>.</p>
+                        <div style="margin-bottom:10px;">
+                            <button type="button" class="btn btn-outline" data-complete="troubleshooting">Tandai Modul Selesai</button>
+                        </div>
+                        <div id="troubleshooting-list" class="grid-2"></div>
+                    </div>
+                </section>
+
+                <!-- 8. LEMBAR KERJA PRAKTIKUM -->
+                <section id="view-lembar" class="view-section">
+                    <div class="panel">
+                        <span class="badge gold">Modul 5A · Tersimpan Lokal (localStorage)</span>
+                        <h2>Lembar Kerja Praktikum Web dan Streaming Multimedia</h2>
+                        <div class="grid-3" style="margin:10px 0 14px;">
+                            <div><label for="lk-nama" style="font-size:0.82rem;">Nama Mahasiswa</label><input id="lk-nama" type="text" placeholder="Nama lengkap"></div>
+                            <div><label for="lk-nim" style="font-size:0.82rem;">NIM</label><input id="lk-nim" type="text" placeholder="Nomor Induk Mahasiswa"></div>
+                            <div><label for="lk-kelas" style="font-size:0.82rem;">Kelas</label><input id="lk-kelas" type="text" placeholder="Informatika Sem. 7"></div>
+                            <div><label for="lk-kelompok" style="font-size:0.82rem;">Kelompok</label><input id="lk-kelompok" type="text" value="Kelompok 11"></div>
+                            <div><label for="lk-tanggal" style="font-size:0.82rem;">Tanggal Praktikum</label><input id="lk-tanggal" type="date"></div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="subpanel">
+                                <h3>Daftar Tugas Praktikum (8 Butir)</h3>
+                                <div id="lk-tasks" style="display:flex; flex-direction:column; gap:6px; font-size:0.85rem;"></div>
+                            </div>
+                            <div class="subpanel">
+                                <h3>Bukti Hasil Praktikum (6 Tangkapan Layar)</h3>
+                                <div id="lk-evidences" style="display:flex; flex-direction:column; gap:6px; font-size:0.85rem;"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid-2" style="margin-top:12px;">
+                            <div><label for="lk-pengamatan" style="font-size:0.82rem;">Hasil Pengamatan</label><textarea id="lk-pengamatan" rows="3"></textarea></div>
+                            <div><label for="lk-masalah" style="font-size:0.82rem;">Masalah yang Ditemukan</label><textarea id="lk-masalah" rows="3"></textarea></div>
+                            <div><label for="lk-penyebab" style="font-size:0.82rem;">Penyebab Masalah</label><textarea id="lk-penyebab" rows="3"></textarea></div>
+                            <div><label for="lk-solusi" style="font-size:0.82rem;">Solusi</label><textarea id="lk-solusi" rows="3"></textarea></div>
+                        </div>
+                        <div style="margin-top:10px;">
+                            <label for="lk-kesimpulan" style="font-size:0.82rem;">Kesimpulan</label>
+                            <textarea id="lk-kesimpulan" rows="3"></textarea>
+                        </div>
+
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+                            <button type="button" class="btn btn-gold" id="btn-save-lk">Simpan Lembar Kerja</button>
+                            <button type="button" class="btn btn-outline" id="btn-print-lk">Cetak Laporan</button>
+                            <button type="button" class="btn btn-outline" id="btn-csv-lk">Ekspor CSV</button>
+                            <button type="button" class="btn btn-outline" id="btn-doc-lk">Ekspor Word (.doc)</button>
+                            <button type="button" class="btn btn-outline" data-complete="lembar">Tandai Selesai</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. EVALUASI DAN KUIS -->
+                <section id="view-evaluasi" class="view-section">
+                    <div class="panel">
+                        <span class="badge gold">Modul 5B · 10 Pilihan Ganda + 5 Uraian</span>
+                        <h2>Evaluasi dan Kuis Pemahaman Multimedia</h2>
+                        <div id="mcq-container" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;"></div>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center;">
+                            <button type="button" class="btn btn-gold" id="btn-grade-quiz">Nilai Pilihan Ganda</button>
+                            <span id="quiz-score-out" style="font-weight:800; color:var(--emerald);"></span>
+                        </div>
+
+                        <h3 style="margin-top:18px;">5 Soal Uraian</h3>
+                        <div id="essay-container" style="display:flex; flex-direction:column; gap:10px; margin-top:8px;"></div>
+
+                        <div class="subpanel" style="margin-top:16px;">
+                            <h3>Form Evaluasi Pengguna Lab Virtual</h3>
+                            <div class="grid-2" style="margin-top:8px;">
+                                <div>
+                                    <label for="eval-rating" style="font-size:0.82rem;">Penilaian Kemudahan (1–5)</label>
+                                    <select id="eval-rating">
+                                        <option value="5">5 — Sangat Mudah</option>
+                                        <option value="4" selected>4 — Mudah</option>
+                                        <option value="3">3 — Cukup</option>
+                                        <option value="2">2 — Kurang</option>
+                                        <option value="1">1 — Sulit</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="eval-note" style="font-size:0.82rem;">Saran Perbaikan</label>
+                                    <input id="eval-note" type="text" placeholder="Tulis masukan singkat">
+                                </div>
+                            </div>
+                            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                                <button type="button" class="btn btn-outline" id="btn-save-feedback">Simpan Evaluasi Pengguna</button>
+                                <button type="button" class="btn btn-outline" data-complete="evaluasi">Tandai Selesai</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10. DOKUMENTASI PRAKTIKUM -->
+                <section id="view-dokumentasi" class="view-section">
+                    <div class="panel">
+                        <span class="badge gold">Panduan Instalasi &amp; Integrasi Proyek</span>
+                        <h2>Dokumentasi Praktikum &amp; Cara Menjalankan Lokal</h2>
+                        <div class="grid-2" style="margin-top:10px;">
+                            <div class="subpanel">
+                                <h3>1. Instalasi FFmpeg (Windows / PowerShell)</h3>
+                                <pre class="tree-box">winget install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements
+ffmpeg -version</pre>
+                                <p style="font-size:0.84rem; color:var(--text-sub); margin-top:8px;">Tutup dan buka ulang terminal VS Code setelah instalasi agar perintah <code>ffmpeg</code> dikenali.</p>
+                            </div>
+                            <div class="subpanel">
+                                <h3>2. Menjalankan Server Lokal (HTTP)</h3>
+                                <pre class="tree-box">python -m http.server 5500</pre>
+                                <p style="font-size:0.84rem; color:var(--text-sub); margin-top:8px;">Atau klik kanan <code>index.html</code> di VS Code lalu pilih <strong>Open with Live Server</strong> agar Service Worker (<code>sw.js</code>) dan aliran HLS lokal aktif.</p>
+                            </div>
+                        </div>
+                        <div class="subpanel" style="margin-top:12px;">
+                            <h3>3. Pemisahan Simulasi, Pengujian Lokal, dan Streaming Sungguhan</h3>
+                            <ul class="clean-list">
+                                <li><strong>Simulasi di Peramban:</strong> Perhitungan segmentasi FFmpeg, simulator <code>MA-3</code>, dan tombol simulasi *offline* berjalan di memori peramban tanpa memerlukan peladen media.</li>
+                                <li><strong>Pengujian Lokal:</strong> Pemutaran <code>assets/hls/master.m3u8</code>, pembacaan segmen <code>.ts</code>, dan pendaftaran <code>sw.js</code> membutuhkan server HTTP lokal di folder proyek Festival Budaya Semau.</li>
+                                <li><strong>Streaming Sungguhan:</strong> Siaran langsung acara nyata memerlukan encoder (mis. OBS Studio) ke server media RTMP/SRT yang memproduksi playlist HLS/DASH secara waktu nyata disertai izin perekaman acara.</li>
+                            </ul>
+                        </div>
+                        <div style="margin-top:12px;">
+                            <button type="button" class="btn btn-gold" data-complete="dokumentasi">Tandai Dokumentasi Selesai</button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'semau_virtual_lab_state_v1';
+
+            const MENUS = [
+                { id: 'beranda', label: '1. Beranda Lab Virtual' },
+                { id: 'pipeline', label: '2. Tujuan dan Pipeline' },
+                { id: 'ffmpeg', label: '3. Laboratorium FFmpeg' },
+                { id: 'abr', label: '4. Simulator ABR' },
+                { id: 'offline', label: '5. Uji Mode Offline' },
+                { id: 'a11y', label: '6. Aksesibilitas Multimedia' },
+                { id: 'troubleshooting', label: '7. Troubleshooting' },
+                { id: 'lembar', label: '8. Lembar Kerja' },
+                { id: 'evaluasi', label: '9. Evaluasi dan Kuis' },
+                { id: 'dokumentasi', label: '10. Dokumentasi Praktikum' }
+            ];
+
+            const PIPELINE_STEPS = [
+                { name: 'SUMBER VIDEO FESTIVAL BUDAYA SEMAU', desc: 'Dokumentasi panggung budaya Pulau Semau (Pantai Otan) dengan izin perekaman acara dan atribusi sumber.', input: 'Rekaman kamera / liputan acara', output: 'Arsip video mentah acara' },
+                { name: 'VIDEO ORIGINAL (live-semau.mp4)', desc: 'Berkas video sumber utama yang ditempatkan di folder lokal assets/icons/live-semau.mp4.', input: 'Arsip video acara', output: 'live-semau.mp4 (21,9 MB)' },
+                { name: 'ANALISIS DURASI DAN SPESIFIKASI', desc: 'Pemeriksaan durasi uji 50 detik, frame rate 25 fps, resolusi sumber, dan kanal audio menggunakan ffprobe/FFmpeg.', input: 'live-semau.mp4', output: 'Metadata durasi, codec, bitrate' },
+                { name: 'ENCODING H.264 + AUDIO AAC', desc: 'Pengodean ulang video ke H.264 (yuv420p) dengan GOP terkunci tiap 50 bingkai (2 detik) dan audio AAC.', input: 'Video & audio mentah', output: 'Stream H.264 + AAC sinkron' },
+                { name: 'SEGMENTASI VIDEO MENGGUNAKAN FFMPEG', desc: 'Pemotongan aliran berdurasi 50 detik menjadi 25 potongan seragam masing-masing 2 detik.', input: 'Stream H.264 + AAC', output: '25 segmen berdurasi 2 detik' },
+                { name: 'MULTI-RESOLUSI 360p, 480p, 720p', desc: 'Pembuatan tiga varian resolusi agar penonton dengan koneksi lambat hingga cepat tetap lancar.', input: 'Video terenkode', output: '3 tingkat resolusi adaptif' },
+                { name: 'SEGMENT .TS DAN PLAYLIST .M3U8', desc: 'Penulisan seg_000.ts sampai seg_024.ts, index.m3u8 per resolusi, serta playlist induk master.m3u8.', input: '3 varian resolusi', output: 'assets/hls/master.m3u8 + .ts' },
+                { name: 'SERVER / DISTRIBUSI', desc: 'Penyajian berkas statis melalui server HTTP lokal (Live Server) atau HTTPS serta Cache Storage PWA.', input: 'Folder assets/hls/', output: 'Respons HTTP segmen & manifes' },
+                { name: 'HLS.JS / HTML5 VIDEO PLAYER', desc: 'Pustaka lokal js/hls.min.js membaca master.m3u8, mengukur throughput segmen, dan memilih rendisi.', input: 'master.m3u8 & segmen .ts', output: 'Buffer video adaptif di browser' },
+                { name: 'PENONTON MELALUI WEBSITE FESTIVAL BUDAYA SEMAU', desc: 'Penonton daring dan digital nomad menikmati siaran adaptif lengkap dengan takarir WebVTT ID/EN.', input: 'Pemutar HTML5 + takarir', output: 'Pengalaman tontonan responsif' }
+            ];
+
+            const TROUBLESHOOTING_ITEMS = [
+                { title: '1. Video tidak dapat diputar', exp: 'Elemen video tetap hitam atau berhenti saat ditekan Putar.', cause: 'Jalur berkas MP4/HLS salah atau codec video bukan H.264 yuv420p.', check: 'Periksa tab Network di DevTools (status 200 vs 404).', sol: 'Pastikan berkas ada di assets/icons/live-semau.mp4 dan enkode ulang dengan -pix_fmt yuv420p.' },
+                { title: '2. FFmpeg tidak dikenali terminal', exp: 'Muncul pesan ffmpeg is not recognized.', cause: 'PATH sistem belum diperbarui setelah instalasi winget.', check: 'Jalankan ffmpeg -version di jendela terminal baru.', sol: 'Tutup lalu buka ulang terminal VS Code atau panggil jalur penuh ffmpeg.exe.' },
+                { title: '3. File M3U8 tidak ditemukan', exp: 'Pemutar kembali ke fallback MP4 karena master.m3u8 gagal dimuat.', cause: 'Folder assets/hls/ belum dihasilkan atau salah nama.', check: 'Buka ./assets/hls/master.m3u8 melalui server lokal.', sol: 'Jalankan ulang perintah FFmpeg pada Modul 2 hingga master.m3u8 terbentuk.' },
+                { title: '4. Segmen TS tidak dapat diakses', exp: 'Daftar putar terbaca tetapi seg_000.ts gagal diunduh.', cause: 'Halaman dibuka lewat protokol file:// atau nama pola segmen berbeda.', check: 'Lihat isi index.m3u8 dan bilah alamat peramban.', sol: 'Buka proyek lewat Live Server (HTTP) dan samakan pola seg_%03d.ts.' },
+                { title: '5. Kualitas video tidak berubah', exp: 'Resolusi bertahan di satu tingkat meski slider diubah.', cause: 'Mode manual terkunci atau baru 1 segmen yang diukur.', check: 'Pastikan mode Auto ABR aktif dan ukur minimal 3 segmen.', sol: 'Tekan UKUR BANDWIDTH minimal 3 kali agar MA-3 memperbarui keputusan.' },
+                { title: '6. HLS.js tidak terdeteksi', exp: 'window.Hls bernilai undefined saat inisialisasi.', cause: 'Berkas lokal js/hls.min.js belum berada di folder proyek.', check: 'Ketik typeof window.Hls pada Console DevTools.', sol: 'Salin hls.min.js ke folder js/ tanpa memakai CDN eksternal.' },
+                { title: '7. Service Worker gagal terdaftar', exp: 'navigator.serviceWorker.register menolak pendaftaran.', cause: 'Halaman tidak berjalan pada localhost atau HTTPS.', check: 'Buka Application -> Service Workers di DevTools.', sol: 'Jalankan lewat http://127.0.0.1:5500 atau hosting HTTPS.' },
+                { title: '8. Video tidak dapat diputar saat offline', exp: 'Pemutaran terhenti ketika koneksi diputus.', cause: 'Aset belum masuk Cache Storage atau ukuran paket terlalu besar.', check: 'Periksa isi Cache Storage di DevTools.', sol: 'Simpan rendisi 50 detik di sw.js dan jaga total paket luring <= 50 MB.' },
+                { title: '9. Takarir tidak muncul', exp: 'Teks terjemahan ID/EN tidak terlihat atau tampil ganda.', cause: 'Track disetel disabled atau track bawaan bertabrakan dengan overlay.', check: 'Periksa pilihan dropdown Takarir (CC).', sol: 'Gunakan track.mode = "hidden" untuk elemen track dan tampilkan satu kotak takarir.' },
+                { title: '10. Buffering ketika jaringan lambat', exp: 'Pemutaran tersendat saat kecepatan turun di bawah 1,0 Mbps.', cause: 'Resolusi 720p membutuhkan bitrate lebih tinggi dari throughput tersedia.', check: 'Bandingkan throughput MA-3 dengan bitrate rendisi aktif.', sol: 'Turunkan kualitas ke 360p (600 kb/s) dan aktifkan mode hemat data.' }
+            ];
+
+            const LK_TASKS = [
+                '1. Analisis spesifikasi video Festival Budaya Semau',
+                '2. Identifikasi codec video dan audio',
+                '3. Lakukan segmentasi video menggunakan FFmpeg',
+                '4. Periksa hasil segmentasi 360p, 480p, dan 720p',
+                '5. Uji simulator ABR',
+                '6. Catat perubahan kualitas video',
+                '7. Uji mode offline',
+                '8. Periksa takarir ID dan EN'
+            ];
+
+            const LK_EVIDENCES = [
+                'Tangkapan layar video sumber',
+                'Tangkapan layar proses FFmpeg',
+                'Tangkapan layar hasil segmentasi',
+                'Tangkapan layar simulator ABR',
+                'Tangkapan layar pengujian offline',
+                'Tangkapan layar pemutar video'
+            ];
+
+            const MCQS = [
+                { q: '1. Fungsi utama FFmpeg dalam alur streaming adaptif adalah...', opts: ['Mengedit warna CSS halaman', 'Melakukan encoding, transcoding, dan segmentasi video/audio', 'Mendaftarkan Service Worker'], ans: 1, exp: 'FFmpeg mengonversi video ke H.264/AAC dan memecahnya menjadi segmen .ts serta playlist .m3u8.' },
+                { q: '2. Ekstensi daftar putar (playlist) pada protokol HLS adalah...', opts: ['.m3u8', '.mpd', '.vtt'], ans: 0, exp: 'HLS memakai manifes .m3u8, sedangkan DASH memakai .mpd.' },
+                { q: '3. Ekstensi dokumen manifes pada standar MPEG-DASH adalah...', opts: ['.ts', '.mpd', '.aac'], ans: 1, exp: 'MPEG-DASH mendeskripsikan segmen dan representasi dalam Media Presentation Description (.mpd).' },
+                { q: '4. Tujuan Adaptive Bitrate Streaming (ABR) adalah...', opts: ['Menyesuaikan kualitas video dengan kapasitas jaringan pengguna', 'Menghapus trek audio agar file kecil', 'Memaksa semua pengguna memakai 4K'], ans: 0, exp: 'ABR menjaga kelancaran pemutaran dengan menaikkan atau menurunkan rendisi sesuai throughput.' },
+                { q: '5. Pada metode MA-3, keputusan rendisi dihitung dari rata-rata...', opts: ['3 segmen terakhir', '30 menit pertama', 'Ukuran file HTML'], ans: 0, exp: 'Moving Average 3 segmen meredam lonjakan sesaat agar perpindahan resolusi stabil.' },
+                { q: '6. Profil piksel H.264 yang paling kompatibel di berbagai peramban adalah...', opts: ['yuv420p', 'rgb48be', 'rawvideo'], ans: 0, exp: 'Format yuv420p didukung penuh oleh dekoder perangkat keras dan peramban modern.' },
+                { q: '7. Format kompresi audio standar pendamping video HLS pada praktikum ini adalah...', opts: ['AAC', 'BMP', 'SVG'], ans: 0, exp: 'AAC memberikan kualitas suara baik dengan bitrate rendah untuk streaming web.' },
+                { q: '8. Video berdurasi 50 detik yang dipotong per 2 detik menghasilkan...', opts: ['10 segmen', '25 segmen', '50 segmen'], ans: 1, exp: '50 detik dibagi 2 detik per segmen menghasilkan 25 segmen (seg_000.ts sampai seg_024.ts).' },
+                { q: '9. Komponen PWA yang mencegat permintaan jaringan untuk mode luring adalah...', opts: ['Service Worker', 'Tag <marquee>', 'Atribut placeholder'], ans: 0, exp: 'Service Worker bekerja di latar belakang dan melayani aset dari Cache Storage saat offline.' },
+                { q: '10. Format berkas takarir video HTML5 untuk Bahasa Indonesia dan Inggris adalah...', opts: ['WebVTT (.vtt)', 'CSV (.csv)', 'JSON (.json)'], ans: 0, exp: 'Elemen <track kind="captions"> menggunakan berkas WebVTT.' }
+            ];
+
+            const ESSAYS = [
+                '1. Jelaskan perbedaan fungsi master.m3u8 dan index.m3u8 pada struktur folder assets/hls/.',
+                '2. Mengapa interval keyframe (-g) perlu diselaraskan dengan durasi segmen HLS 2 detik?',
+                '3. Bagaimana algoritma Moving Average 3 segmen (MA-3) mencegah pergantian kualitas terlalu sering?',
+                '4. Jelaskan perbedaan antara simulasi mode offline dengan pemutusan koneksi internet sebenarnya pada PWA.',
+                '5. Mengapa takarir WebVTT dan transkrip audio penting bagi aksesibilitas dokumentasi Festival Budaya Semau?'
+            ];
+
+            let state = {
+                activeMenu: 'beranda',
+                completed: ['beranda'],
+                quizScore: null,
+                abrHistory: [
+                    { seg: 1, tp: 2.4, ma: 2.4, time: 1.86, res: '720p', reason: 'Kondisi awal stabil >= 2,0 Mbps' }
+                ],
+                manualQ: '720p',
+                simOffline: false,
+                lembar: {}
+            };
+
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = Object.assign(state, parsed);
+                }
+            } catch (_) {}
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (_) {}
+            }
+
+            let toastTimer = null;
+            function showToast(msg) {
+                const el = document.getElementById('toast');
+                el.textContent = msg;
+                el.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+            }
+
+            function renderSidebarAndProgress() {
+                const menu = document.getElementById('side-menu');
+                menu.innerHTML = '';
+                MENUS.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'nav-item' + (state.activeMenu === item.id ? ' active' : '');
+                    const done = state.completed.includes(item.id);
+                    btn.innerHTML = `<span>${item.label}</span><span class="nav-dot${done ? ' done' : ''}" title="${done ? 'Selesai' : 'Belum selesai'}"></span>`;
+                    btn.addEventListener('click', () => goToView(item.id));
+                    menu.appendChild(btn);
+                });
+
+                const doneCount = state.completed.length;
+                const pct = Math.round((doneCount / MENUS.length) * 100);
+                document.getElementById('progress-label').textContent = `${doneCount} / ${MENUS.length}`;
+                document.getElementById('kpi-done').textContent = `${doneCount} / ${MENUS.length}`;
+                document.getElementById('progress-fill').style.width = `${pct}%`;
+                document.getElementById('progress-bar-wrap').setAttribute('aria-valuenow', String(pct));
+
+                if (state.quizScore !== null) {
+                    document.getElementById('global-score-badge').textContent = `Kuis: ${state.quizScore} / 100`;
+                }
+
+                const statusGrid = document.getElementById('module-status-grid');
+                statusGrid.innerHTML = '';
+                MENUS.forEach(item => {
+                    const done = state.completed.includes(item.id);
+                    const card = document.createElement('div');
+                    card.className = 'subpanel';
+                    card.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:0.84rem;">${item.label}</strong><span class="badge ${done ? 'ok' : ''}">${done ? 'Selesai' : 'Aktif'}</span></div>`;
+                    card.style.cursor = 'pointer';
+                    card.addEventListener('click', () => goToView(item.id));
+                    statusGrid.appendChild(card);
+                });
+            }
+
+            function goToView(id) {
+                state.activeMenu = id;
+                document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+                const target = document.getElementById('view-' + id);
+                if (target) target.classList.add('active');
+                document.getElementById('sidebar').classList.remove('open');
+                renderSidebarAndProgress();
+                saveState();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function markComplete(id) {
+                if (!state.completed.includes(id)) {
+                    state.completed.push(id);
+                    saveState();
+                    renderSidebarAndProgress();
+                    showToast('Progres modul disimpan.');
+                } else {
+                    showToast('Modul ini sudah ditandai selesai.');
+                }
+            }
+
+            // Modul 1: Pipeline
+            let activePipeIdx = 0;
+            let pipeTimer = null;
+            function renderPipeline(idx) {
+                activePipeIdx = idx;
+                const wrap = document.getElementById('pipeline-diagram');
+                wrap.innerHTML = '';
+                PIPELINE_STEPS.forEach((step, i) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'pipe-step' + (i === idx ? ' active' : '');
+                    b.innerHTML = `<span>${i + 1}. ${step.name}</span><span>${i === idx ? 'Aktif' : 'Detail'}</span>`;
+                    b.addEventListener('click', () => renderPipeline(i));
+                    wrap.appendChild(b);
+                    if (i < PIPELINE_STEPS.length - 1) {
+                        const arrow = document.createElement('div');
+                        arrow.className = 'pipe-arrow';
+                        arrow.textContent = '↓';
+                        wrap.appendChild(arrow);
+                    }
+                });
+                const cur = PIPELINE_STEPS[idx];
+                document.getElementById('pipe-step-badge').textContent = `Tahap ${idx + 1} / ${PIPELINE_STEPS.length}`;
+                document.getElementById('pipe-detail-title').textContent = cur.name;
+                document.getElementById('pipe-detail-desc').textContent = cur.desc;
+                document.getElementById('pipe-detail-in').textContent = cur.input;
+                document.getElementById('pipe-detail-out').textContent = cur.output;
+            }
+
+            document.getElementById('btn-run-pipeline').addEventListener('click', () => {
+                clearInterval(pipeTimer);
+                let step = 0;
+                renderPipeline(step);
+                pipeTimer = setInterval(() => {
+                    step += 1;
+                    if (step >= PIPELINE_STEPS.length) {
+                        clearInterval(pipeTimer);
+                        showToast('Simulasi alur pipeline selesai.');
+                        return;
+                    }
+                    renderPipeline(step);
+                }, 700);
+            });
+            document.getElementById('btn-reset-pipeline').addEventListener('click', () => {
+                clearInterval(pipeTimer);
+                renderPipeline(0);
+            });
+
+            // Modul 2: FFmpeg
+            document.getElementById('btn-copy-ffmpeg').addEventListener('click', () => {
+                const ta = document.getElementById('ffmpeg-cmd-editor');
+                const status = document.getElementById('ffmpeg-copy-status');
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(ta.value).then(() => {
+                        status.textContent = 'Perintah FFmpeg disalin ke papan klip.';
+                    }).catch(() => {
+                        ta.select();
+                        document.execCommand('copy');
+                        status.textContent = 'Perintah FFmpeg disalin ke papan klip.';
+                    });
+                } else {
+                    ta.select();
+                    document.execCommand('copy');
+                    status.textContent = 'Perintah FFmpeg disalin ke papan klip.';
+                }
+            });
+
+            document.getElementById('btn-sim-ffmpeg').addEventListener('click', () => {
+                const segCount = 25;
+                const segSec = 2;
+                const kb360 = (600 * segSec) / 8;
+                const kb480 = (1221.6 * segSec) / 8;
+                const kb720 = (2232.5 * segSec) / 8;
+                const totalMb = ((kb360 + kb480 + kb720) * segCount) / 1024;
+                document.getElementById('ffmpeg-summary').innerHTML =
+                    `Mode simulasi kalkulasi (bukan eksekusi FFmpeg nyata): <strong>${segCount} segmen × 2 detik</strong> per resolusi. ` +
+                    `Sebelum segmentasi: <code>live-semau.mp4</code> (21,9 MB). Estimasi total 3 rendisi HLS: <strong>${totalMb.toFixed(2)} MB</strong> ` +
+                    `(${totalMb <= 50 ? 'memenuhi batas paket luring <= 50 MB' : 'melebihi batas 50 MB'}).`;
+                const tbody = document.getElementById('ffmpeg-segments-body');
+                tbody.innerHTML = '';
+                for (let i = 0; i < segCount; i++) {
+                    const num = String(i).padStart(3, '0');
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td><code>seg_${num}.ts</code></td><td>${i * 2}–${i * 2 + 2} dtk</td><td>${kb360.toFixed(1)} KB</td><td>${kb480.toFixed(1)} KB</td><td>${kb720.toFixed(1)} KB</td>`;
+                    tbody.appendChild(tr);
+                }
+                document.getElementById('ffmpeg-segments-wrap').classList.remove('hidden');
+            });
+
+            // Modul 3: ABR MA-3
+            const BITRATE_MAP = { '360p': 0.6, '480p': 1.2216, '720p': 2.2325 };
+            let abrInterval = null;
+
+            function pickQuality(ma) {
+                if (ma < 1.0) return { res: '360p', reason: 'MA-3 < 1,0 Mbps: kualitas diturunkan ke 360p untuk mencegah stall.' };
+                if (ma < 2.0) return { res: '480p', reason: 'MA-3 pada rentang 1,0–2,0 Mbps: memilih 480p seimbang.' };
+                return { res: '720p', reason: 'MA-3 >= 2,0 Mbps: bandwidth memadai untuk 720p.' };
+            }
+
+            function renderAbr() {
+                const hist = state.abrHistory;
+                const last = hist[hist.length - 1];
+                const bufferState = last.tp < BITRATE_MAP[last.res] ? 'Potensi Buffering' : 'Lancar';
+                document.getElementById('abr-out-tp').textContent = `${last.tp.toFixed(2)} Mbps`;
+                document.getElementById('abr-out-ma').textContent = `${last.ma.toFixed(2)} Mbps`;
+                document.getElementById('abr-out-time').textContent = `${last.time.toFixed(2)} dtk`;
+                document.getElementById('abr-out-rec').textContent = `${last.res} · ${bufferState}`;
+                document.getElementById('abr-reason').textContent = `Alasan: ${last.reason}`;
+
+                const tbody = document.getElementById('abr-log-body');
+                tbody.innerHTML = hist.slice().reverse().slice(0, 12).map(r =>
+                    `<tr><td>#${r.seg}</td><td>${r.tp.toFixed(2)} Mbps</td><td>${r.ma.toFixed(2)} Mbps</td><td>${r.time.toFixed(2)} dtk</td><td><strong>${r.res}</strong></td><td>${r.reason}</td></tr>`
+                ).join('');
+
+                const svg = document.getElementById('abr-chart');
+                const pts = hist.slice(-14);
+                const maxVal = 5.0;
+                const w = 470;
+                const h = 140;
+                const ox = 22;
+                const oy = 18;
+                const toX = i => pts.length === 1 ? ox + w / 2 : ox + (i / (pts.length - 1)) * w;
+                const toY = v => oy + h - (Math.min(maxVal, Math.max(0, v)) / maxVal) * h;
+
+                const tpLine = pts.map((p, i) => `${toX(i).toFixed(1)},${toY(p.tp).toFixed(1)}`).join(' ');
+                const maLine = pts.map((p, i) => `${toX(i).toFixed(1)},${toY(p.ma).toFixed(1)}`).join(' ');
+                svg.innerHTML = `
+                    <line x1="${ox}" y1="${toY(1)}" x2="${ox + w}" y2="${toY(1)}" stroke="#334155" stroke-dasharray="4 4"/>
+                    <line x1="${ox}" y1="${toY(2)}" x2="${ox + w}" y2="${toY(2)}" stroke="#334155" stroke-dasharray="4 4"/>
+                    <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${tpLine}"/>
+                    <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" points="${maLine}"/>
+                    <text x="${ox}" y="13" fill="#38bdf8" font-size="10">Biru: Throughput</text>
+                    <text x="${ox + 105}" y="13" fill="#f59e0b" font-size="10">Emas: MA-3</text>
+                `;
+            }
+
+            function measureAbrStep(forcedRes) {
+                const sliderVal = parseFloat(document.getElementById('abr-bw-slider').value) || 2.0;
+                const unstable = document.getElementById('abr-stability').value === 'unstable';
+                const jitter = unstable ? ((state.abrHistory.length % 2 === 0 ? -0.45 : 0.45)) : 0;
+                const tp = Math.max(0.4, Math.min(5.0, sliderVal + jitter));
+                const recent = state.abrHistory.slice(-2).map(x => x.tp).concat([tp]);
+                const ma = recent.reduce((a, b) => a + b, 0) / recent.length;
+                const decision = forcedRes
+                    ? { res: forcedRes, reason: `Pergantian kualitas manual ke ${forcedRes}.` }
+                    : pickQuality(ma);
+                const segMb = (BITRATE_MAP[decision.res] * 2) / 8;
+                const dlTime = (segMb * 8) / tp;
+                state.abrHistory.push({
+                    seg: state.abrHistory.length + 1,
+                    tp,
+                    ma,
+                    time: dlTime,
+                    res: decision.res,
+                    reason: unstable && !forcedRes ? `${decision.reason} (jaringan tidak stabil)` : decision.reason
+                });
+                saveState();
+                renderAbr();
+            }
+
+            document.getElementById('abr-bw-slider').addEventListener('input', e => {
+                document.getElementById('abr-bw-label').textContent = parseFloat(e.target.value).toFixed(1);
+            });
+            document.querySelectorAll('[data-bw]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const v = btn.getAttribute('data-bw');
+                    document.getElementById('abr-bw-slider').value = v;
+                    document.getElementById('abr-bw-label').textContent = parseFloat(v).toFixed(1);
+                    measureAbrStep(null);
+                });
+            });
+            document.getElementById('btn-abr-measure').addEventListener('click', () => measureAbrStep(null));
+            document.getElementById('btn-abr-switch').addEventListener('click', () => {
+                measureAbrStep(document.getElementById('abr-manual-q').value);
+            });
+            document.getElementById('btn-abr-start').addEventListener('click', () => {
+                clearInterval(abrInterval);
+                let count = 0;
+                measureAbrStep(null);
+                abrInterval = setInterval(() => {
+                    count += 1;
+                    if (count >= 4) {
+                        clearInterval(abrInterval);
+                        return;
+                    }
+                    measureAbrStep(null);
+                }, 650);
+            });
+            document.getElementById('btn-abr-reset').addEventListener('click', () => {
+                clearInterval(abrInterval);
+                state.abrHistory = [{ seg: 1, tp: 2.4, ma: 2.4, time: 1.86, res: '720p', reason: 'Kondisi awal stabil >= 2,0 Mbps' }];
+                saveState();
+                renderAbr();
+            });
+
+            // Modul 4A/4B: Offline & PWA
+            function refreshOfflineUi() {
+                document.getElementById('off-real-status').textContent = navigator.onLine ? 'Online (navigator.onLine = true)' : 'Offline (navigator.onLine = false)';
+                document.getElementById('off-sim-status').textContent = state.simOffline ? 'Simulasi Offline Aktif' : 'Daring (Normal)';
+                document.getElementById('global-mode-badge').textContent = state.simOffline ? 'Simulasi Offline Aktif' : 'Mode Simulasi & Uji Lokal';
+            }
+            document.getElementById('btn-test-conn').addEventListener('click', () => {
+                refreshOfflineUi();
+                document.getElementById('off-diagnostic-log').textContent =
+                    `Pemeriksaan koneksi asli peramban: ${navigator.onLine ? 'Terhubung' : 'Terputus'}. Status simulasi lab: ${state.simOffline ? 'Offline' : 'Online'}.`;
+            });
+            document.getElementById('btn-sim-off').addEventListener('click', () => {
+                state.simOffline = true;
+                refreshOfflineUi();
+                document.getElementById('off-diagnostic-log').textContent =
+                    'Simulasi offline diaktifkan (koneksi internet perangkat tidak diputus). Tautan eksternal seperti YouTube dan Google Maps ditandai tidak tersedia saat luring.';
+            });
+            document.getElementById('btn-sim-on').addEventListener('click', () => {
+                state.simOffline = false;
+                refreshOfflineUi();
+                document.getElementById('off-diagnostic-log').textContent = 'Simulasi kembali ke mode daring.';
+            });
+            document.getElementById('btn-test-sw').addEventListener('click', async () => {
+                const out = document.getElementById('off-sw-status');
+                const log = document.getElementById('off-diagnostic-log');
+                if (!('serviceWorker' in navigator)) {
+                    out.textContent = 'Tidak didukung';
+                    log.textContent = 'Peramban ini tidak mendukung Service Worker.';
+                    return;
+                }
+                try {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    const cacheKeys = ('caches' in window) ? await caches.keys() : [];
+                    out.textContent = `${regs.length} SW · ${cacheKeys.length} Cache`;
+                    log.textContent = regs.length
+                        ? `Terdeteksi ${regs.length} Service Worker aktif dan ${cacheKeys.length} Cache Storage (${cacheKeys.join(', ') || 'kosong'}).`
+                        : 'Belum ada Service Worker terdaftar di konteks ini. Daftarkan ./sw.js melalui Live Server (localhost) atau HTTPS.';
+                } catch (err) {
+                    out.textContent = 'Butuh HTTPS/localhost';
+                    log.textContent = `Pemeriksaan Service Worker dibatasi pada lingkungan ini (${err.message}). Jalankan lewat Live Server untuk menguji sw.js secara penuh.`;
+                }
+            });
+            document.getElementById('btn-test-local-vid').addEventListener('click', () => {
+                const v = document.getElementById('lab-video');
+                document.getElementById('off-diagnostic-log').textContent =
+                    `Elemen video HTML5 siap (readyState=${v.readyState}). Pada folder proyek lokal, sumber diarahkan ke assets/icons/live-semau.mp4 atau assets/hls/master.m3u8.`;
+            });
+
+            // Modul 4C: Aksesibilitas
+            function updateCaption() {
+                const lang = document.getElementById('vtt-lang').value;
+                const bar = document.getElementById('lab-caption-bar');
+                const tId = document.getElementById('lab-track-id');
+                const tEn = document.getElementById('lab-track-en');
+                if (tId && tId.track) tId.track.mode = lang === 'id' ? 'hidden' : 'disabled';
+                if (tEn && tEn.track) tEn.track.mode = lang === 'en' ? 'hidden' : 'disabled';
+                if (lang === 'off') {
+                    bar.classList.add('hidden');
+                } else {
+                    bar.classList.remove('hidden');
+                    bar.textContent = lang === 'en'
+                        ? '[EN]: Welcome to the Semau Cultural Festival Stream — Otan Beach Stage.'
+                        : '[ID]: Selamat datang di Siaran Festival Budaya Semau — Panggung Pantai Otan.';
+                }
+            }
+            document.getElementById('vtt-lang').addEventListener('change', updateCaption);
+            document.getElementById('font-scale').addEventListener('change', e => {
+                document.documentElement.style.setProperty('--font-base', e.target.value);
+            });
+            document.getElementById('btn-toggle-hc').addEventListener('click', () => {
+                document.body.classList.toggle('high-contrast');
+            });
+
+            // Troubleshooting
+            const tsWrap = document.getElementById('troubleshooting-list');
+            TROUBLESHOOTING_ITEMS.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'subpanel';
+                card.innerHTML = `
+                    <h3>${item.title}</h3>
+                    <p style="font-size:0.84rem; color:var(--text-sub); margin-bottom:4px;"><strong>Penjelasan:</strong> ${item.exp}</p>
+                    <p style="font-size:0.84rem; color:var(--text-sub); margin-bottom:4px;"><strong>Penyebab:</strong> ${item.cause}</p>
+                    <p style="font-size:0.84rem; color:var(--text-sub); margin-bottom:4px;"><strong>Pemeriksaan:</strong> ${item.check}</p>
+                    <p style="font-size:0.84rem; color:var(--emerald); margin-bottom:8px;"><strong>Solusi:</strong> ${item.sol}</p>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                        <button type="button" class="btn btn-outline btn-sm" data-ts-idx="${idx}">Uji Ulang</button>
+                        <span id="ts-res-${idx}" style="font-size:0.78rem; color:var(--sky);">Belum diuji</span>
+                    </div>
+                `;
+                tsWrap.appendChild(card);
+            });
+            tsWrap.addEventListener('click', e => {
+                const btn = e.target.closest('[data-ts-idx]');
+                if (!btn) return;
+                const i = btn.getAttribute('data-ts-idx');
+                document.getElementById(`ts-res-${i}`).textContent =
+                    `Diperiksa (${navigator.onLine ? 'daring' : 'luring'}) · ikuti langkah solusi bila kendala masih muncul.`;
+            });
+
+            // Lembar Kerja
+            const taskBox = document.getElementById('lk-tasks');
+            LK_TASKS.forEach((t, i) => {
+                const lab = document.createElement('label');
+                lab.style.display = 'flex';
+                lab.style.gap = '8px';
+                lab.style.alignItems = 'center';
+                lab.innerHTML = `<input type="checkbox" data-lk-task="${i}"><span>${t}</span>`;
+                taskBox.appendChild(lab);
+            });
+            const evBox = document.getElementById('lk-evidences');
+            LK_EVIDENCES.forEach((t, i) => {
+                const lab = document.createElement('label');
+                lab.style.display = 'flex';
+                lab.style.gap = '8px';
+                lab.style.alignItems = 'center';
+                lab.innerHTML = `<input type="checkbox" data-lk-ev="${i}"><span>${t}</span>`;
+                evBox.appendChild(lab);
+            });
+
+            function readLembar() {
+                return {
+                    nama: document.getElementById('lk-nama').value.trim(),
+                    nim: document.getElementById('lk-nim').value.trim(),
+                    kelas: document.getElementById('lk-kelas').value.trim(),
+                    kelompok: document.getElementById('lk-kelompok').value.trim(),
+                    tanggal: document.getElementById('lk-tanggal').value,
+                    pengamatan: document.getElementById('lk-pengamatan').value.trim(),
+                    masalah: document.getElementById('lk-masalah').value.trim(),
+                    penyebab: document.getElementById('lk-penyebab').value.trim(),
+                    solusi: document.getElementById('lk-solusi').value.trim(),
+                    kesimpulan: document.getElementById('lk-kesimpulan').value.trim()
+                };
+            }
+            function triggerDownload(filename, mime, content) {
+                const blob = new Blob([content], { type: mime });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+            document.getElementById('btn-save-lk').addEventListener('click', () => {
+                state.lembar = readLembar();
+                saveState();
+                showToast('Lembar kerja tersimpan di localStorage.');
+            });
+            document.getElementById('btn-print-lk').addEventListener('click', () => {
+                window.print();
+            });
+            document.getElementById('btn-csv-lk').addEventListener('click', () => {
+                const d = readLembar();
+                const esc = v => `"${String(v).replace(/"/g, '""')}"`;
+                const rows = [
+                    'Kolom,Isi',
+                    `Nama,${esc(d.nama)}`,
+                    `NIM,${esc(d.nim)}`,
+                    `Kelas,${esc(d.kelas)}`,
+                    `Kelompok,${esc(d.kelompok)}`,
+                    `Tanggal,${esc(d.tanggal)}`,
+                    `Hasil Pengamatan,${esc(d.pengamatan)}`,
+                    `Masalah,${esc(d.masalah)}`,
+                    `Penyebab,${esc(d.penyebab)}`,
+                    `Solusi,${esc(d.solusi)}`,
+                    `Kesimpulan,${esc(d.kesimpulan)}`
+                ];
+                triggerDownload('lembar-kerja-lab-semau.csv', 'text/csv;charset=utf-8;', '\uFEFF' + rows.join('\n'));
+            });
+            document.getElementById('btn-doc-lk').addEventListener('click', () => {
+                const d = readLembar();
+                const doc = `<html><head><meta charset="utf-8"><title>Lembar Kerja</title></head><body><h2>Lembar Kerja Praktikum Web &amp; Streaming Multimedia – Festival Budaya Semau</h2><p><strong>Nama:</strong> ${d.nama} | <strong>NIM:</strong> ${d.nim} | <strong>Kelas:</strong> ${d.kelas} | <strong>Kelompok:</strong> ${d.kelompok} | <strong>Tanggal:</strong> ${d.tanggal}</p><p><strong>Hasil Pengamatan:</strong> ${d.pengamatan}</p><p><strong>Masalah:</strong> ${d.masalah}</p><p><strong>Penyebab:</strong> ${d.penyebab}</p><p><strong>Solusi:</strong> ${d.solusi}</p><p><strong>Kesimpulan:</strong> ${d.kesimpulan}</p></body></html>`;
+                triggerDownload('lembar-kerja-lab-semau.doc', 'application/msword;charset=utf-8;', '\uFEFF' + doc);
+            });
+
+            // Evaluasi & Kuis
+            const mcqBox = document.getElementById('mcq-container');
+            MCQS.forEach((m, i) => {
+                const div = document.createElement('div');
+                div.className = 'subpanel';
+                div.innerHTML = `<div style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">${m.q}</div>` +
+                    m.opts.map((opt, oi) => `<label style="display:flex; gap:8px; align-items:center; font-size:0.86rem; margin:3px 0;"><input type="radio" name="mcq-${i}" value="${oi}"><span>${opt}</span></label>`).join('') +
+                    `<div id="mcq-exp-${i}" style="font-size:0.8rem; color:var(--sky); margin-top:4px;"></div>`;
+                mcqBox.appendChild(div);
+            });
+            const essayBox = document.getElementById('essay-container');
+            ESSAYS.forEach((q, i) => {
+                const div = document.createElement('div');
+                div.className = 'subpanel';
+                div.innerHTML = `<label for="essay-${i}" style="display:block; font-weight:700; font-size:0.88rem; margin-bottom:6px;">${q}</label><textarea id="essay-${i}" rows="2" placeholder="Tulis jawaban uraian"></textarea>`;
+                essayBox.appendChild(div);
+            });
+            document.getElementById('btn-grade-quiz').addEventListener('click', () => {
+                let correct = 0;
+                MCQS.forEach((m, i) => {
+                    const checked = document.querySelector(`input[name="mcq-${i}"]:checked`);
+                    const ok = checked && parseInt(checked.value, 10) === m.ans;
+                    if (ok) correct += 1;
+                    const exp = document.getElementById(`mcq-exp-${i}`);
+                    exp.style.color = ok ? 'var(--emerald)' : 'var(--rose)';
+                    exp.textContent = `${ok ? 'Benar' : 'Kurang tepat'}: ${m.exp}`;
+                });
+                const score = correct * 10;
+                state.quizScore = score;
+                document.getElementById('quiz-score-out').textContent = `Nilai Pilihan Ganda: ${score} / 100 (${correct} benar dari 10)`;
+                saveState();
+                renderSidebarAndProgress();
+            });
+            document.getElementById('btn-save-feedback').addEventListener('click', () => {
+                showToast('Evaluasi pengguna tersimpan secara lokal.');
+            });
+
+            // Delegated nav & completion handlers
+            document.querySelectorAll('[data-goto]').forEach(btn => {
+                btn.addEventListener('click', () => goToView(btn.getAttribute('data-goto')));
+            });
+            document.querySelectorAll('[data-complete]').forEach(btn => {
+                btn.addEventListener('click', () => markComplete(btn.getAttribute('data-complete')));
+            });
+            document.getElementById('btn-mark-beranda').addEventListener('click', () => markComplete('beranda'));
+            document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+                document.getElementById('sidebar').classList.toggle('open');
+            });
+
+            renderSidebarAndProgress();
+            renderPipeline(0);
+            renderAbr();
+            refreshOfflineUi();
+            updateCaption();
+        })();
+    </script>
+</body>
+</html>
